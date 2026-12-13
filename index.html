@@ -25,6 +25,68 @@ a{color:inherit;text-decoration:none}
 @keyframes pulseBot{0%{box-shadow:0 0 0 0 rgba(8,189,245,.7)}70%{box-shadow:0 0 0 14px rgba(8,189,245,0)}100%{box-shadow:0 0 0 0 rgba(8,189,245,0)}}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 
+.sg-side-promo{
+  position:fixed;
+  left:18px;
+  bottom:20px;
+  z-index:95;
+  width:min(300px,calc(100vw - 28px));
+  background:linear-gradient(145deg,rgba(11,27,46,.96),rgba(7,39,62,.95));
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(8,189,245,.75);
+  border-left:4px solid var(--verde);
+  border-radius:14px;
+  padding:12px 34px 12px 14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 20px rgba(8,189,245,.22);
+  transform:translateX(calc(-100% - 36px));
+  opacity:0;
+  pointer-events:none;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .32s ease;
+}
+.sg-side-promo.show{
+  transform:translateX(0);
+  opacity:1;
+  pointer-events:auto;
+}
+.sg-side-tag{
+  display:inline-block;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  color:var(--verde);
+  margin-bottom:3px;
+}
+.sg-side-title{
+  font-size:13.5px;
+  font-weight:900;
+  color:#fff;
+  line-height:1.25;
+  margin-bottom:4px;
+}
+.sg-side-desc{
+  font-size:11.5px;
+  color:#cce7f7;
+  line-height:1.42;
+}
+.sg-side-close{
+  position:absolute;
+  top:8px;
+  right:8px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(6,19,35,.8);
+  color:#cfe8f8;
+  font-size:12px;
+  line-height:1;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+.sg-side-close:hover{background:var(--azul);color:#001321}
+
 header{height:74px;background:rgba(6,16,30,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:100;gap:15px}
 header:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--azul),transparent);background-size:200% 100%;animation:line 4s linear infinite}
 @keyframes line{to{background-position:-200% 0}}
@@ -256,6 +318,7 @@ footer strong{display:block;color:#fff;margin-top:8px}
   nav a{font-size:10px}
 }
 @media(max-width:680px){
+  .sg-side-promo{left:10px;bottom:14px;width:min(255px,calc(100vw - 145px));padding:10px 28px 10px 11px}
   header{height:65px;padding:0 4%}
   .logo{font-size:14px}
   .logo-icon{width:40px;height:40px}
@@ -295,11 +358,18 @@ footer strong{display:block;color:#fff;margin-top:8px}
   .sg-chat-win{right:14px;bottom:132px;height:56vh}
   .sg-bot-btn{right:14px;bottom:68px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.sg-side-promo{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="bg-fx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<aside class="sg-side-promo" id="sgSidePromo" role="status" aria-live="polite">
+  <button type="button" class="sg-side-close" id="sgSideClose" aria-label="Cerrar mensaje">X</button>
+  <span class="sg-side-tag" id="sgSideTag">🇺🇾 TACUAREMBÓ · URUGUAY</span>
+  <div class="sg-side-title" id="sgSideTitle">San Gregorio de Polanco</div>
+  <div class="sg-side-desc" id="sgSideDesc">La península dorada sobre el Río Negro te espera con playas, arte y calma.</div>
+</aside>
 
 <header>
 <a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span><span>SAN GREGORIO <b>DE POLANCO</b></span></a>
@@ -442,7 +512,7 @@ footer strong{display:block;color:#fff;margin-top:8px}
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">🎨 Cultura</span>
+   <span class="sug-badge">🎨 Cultura</span>
         <h3>Museo Abierto (MAAV)</h3>
         <p>Recorré las calles y admirás decenas de murales y esculturas al aire libre únicos en Uruguay.</p>
       </div>
@@ -451,7 +521,7 @@ footer strong{display:block;color:#fff;margin-top:8px}
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">🏖️ Playa y Río</span>
+  <span class="sug-badge">🏖️ Playa y Río</span>
         <h3>Costanera y Arena Blanca</h3>
         <p>Disfrutá de más de 20 km de playas tranquilas de agua dulce sobre el Río Negro.</p>
       </div>
@@ -460,7 +530,7 @@ footer strong{display:block;color:#fff;margin-top:8px}
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">✉️ Tu Aporte</span>
+   <span class="sug-badge">✉️ Tu Aporte</span>
         <h3>Sumá tu Sugerencia</h3>
         <p>¿Tenés un emprendimiento, oficio o dato para recomendar a la comunidad? Enviala acá.</p>
       </div>
@@ -531,28 +601,22 @@ footer strong{display:block;color:#fff;margin-top:8px}
 
     </div>
     <button type="button" class="book-arrow prev" id="bookPrev" aria-label="Imagen anterior">‹</button>
-    <button type="button" class="book-arrow next" id="bookNext" aria-label="Imagen siguiente">›</button>
-  </div>
-
-  <div class="book-footer-bar">
+    <button type="button" class="book-arrow next" id="bookNext" aria-label="Imagen siguiente">›</button> </div>
+<div class="book-footer-bar">
     <span id="bookCounter">Imagen 1 / 2</span>
     <div class="book-dots" id="bookDots"></div>
-  </div>
-</section>
-</main>
-
+  </div></section></main>
 <footer>
   <div class="footer-logo">
     <a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span></a>
-  </div>
-  <strong>SAN GREGORIO DE POLANCO · TACUAREMBÓ, URUGUAY</strong>
-  <p>Un espacio para estar comunicados</p>
+  
+<strong>SAN GREGORIO DE POLANCO · TACUAREMBÓ, Uy</strong> </div>
+<h3> <b>Un espacio para estar comunicados</b></h3>
   <div class="footer-legal">
-    <button type="button" data-legal="uso">Políticas de uso</button>
-    <span>·</span>
-    <button type="button" data-legal="privacidad">Privacidad legal</button></div></footer>
+    <button type="button" data-legal="uso"><b>Políticas de uso</b></button> <span>O</span>
+    <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button></div></footer>
 
-<button class="sg-bot-btn" id="sgBotToggle" aria-label="Abrir chat de San Gregorio">💬 Chat San Gregorio</button>
+<button class="sg-bot-btn" id="sgBotToggle" aria-label="Abrir chat de San Gregorio">💬 Chat</button>
 
 <div class="sg-chat-win" id="sgChatWin" role="dialog" aria-label="Chat de San Gregorio de Polanco">
   <div class="sg-chat-head">
@@ -601,6 +665,107 @@ footer strong{display:block;color:#fff;margin-top:8px}
 const menu=document.getElementById('menuToggle'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',open?'true':'false')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
+
+(function(){
+  const box=document.getElementById('sgSidePromo');
+  const closeBtn=document.getElementById('sgSideClose');
+  const tagEl=document.getElementById('sgSideTag');
+  const titleEl=document.getElementById('sgSideTitle');
+  const descEl=document.getElementById('sgSideDesc');
+  if(!box||!tagEl||!titleEl||!descEl)return;
+
+  const promos=[
+    {
+      tag:"🇺🇾 TACUAREMBÓ · URUGUAY",
+      title:"San Gregorio de Polanco te espera",
+      desc:"La península dorada sobre el Río Negro te invita a disfrutar de su calma y su gente."
+    },
+    {
+      tag:"🏖️ PLAYAS DE ARENA BLANCA",
+      title:"Más de 20 km sobre el Río Negro",
+      desc:"Aguas dulces tranquilas y costas ideales para descansar en familia o con amigos."
+    },
+    {
+      tag:"🎨 ARTE A CIELO ABIERTO",
+      title:"Museo Abierto de Artes Visuales",
+      desc:"Recorré las calles y admirás murales y esculturas al aire libre únicos en Uruguay."
+    },
+    {
+      tag:"🎣 PESCA Y EMBALSE",
+      title:"Rincón del Bonete y Río Negro",
+      desc:"Jornadas de pesca, agua, aire libre y atardeceres inolvidables en Tacuarembó."
+    },
+    {
+      tag:"⛴️ CRUCE EN BALSA",
+      title:"Conexión sobre el Río Negro",
+      desc:"Uniendo San Gregorio de Polanco con la zona de Durazno por la Ruta 43."
+    },
+    {
+      tag:"🏨 DÓNDE QUEDARSE",
+      title:"Hoteles, hostels y chacras",
+      desc:"Opciones de alojamiento en el pueblo y sus alrededores para tu escapada o vacaciones."
+    },
+    {
+      tag:"🏕️ AIRE LIBRE Y DESCANSO",
+      title:"Espacios tranquilos para acampar",
+      desc:"Naturaleza, monte y paz para desconectar en San Gregorio de Polanco."
+    },
+    {
+      tag:"🛵 SERVICIOS Y DELIVERYS",
+      title:"Todo lo que necesitás a mano",
+      desc:"Oficios, trabajos, novedades locales y deliverys disponibles en la zona."
+    },
+    {
+      tag:"📻 RADIO Y CLIMA EN VIVO",
+      title:"Acompañándote todo el día",
+      desc:"Escuchá música, consultá el pronóstico del tiempo y seguí la hora local."
+    },
+    {
+      tag:"💬 COMUNIDAD DE WHATSAPP",
+      title:"Vecinos y visitantes conectados",
+      desc:"Un espacio para compartir información útil y novedades de San Gregorio de Polanco."
+    }
+  ];
+
+  let idx=0,hideTimer=null,nextTimer=null;
+  const VISIBLE_MS=4200;
+  const PAUSE_MS=900;
+
+  function renderPromo(i){
+    const p=promos[i%promos.length];
+    tagEl.textContent=p.tag;
+    titleEl.textContent=p.title;
+    descEl.textContent=p.desc;
+  }
+
+  function scheduleNext(delay){
+    clearTimeout(nextTimer);
+    nextTimer=setTimeout(showSideMsg,delay);
+  }
+
+  function showSideMsg(){
+    renderPromo(idx);
+    box.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(()=>{
+      box.classList.remove('show');
+      idx=(idx+1)%promos.length;
+      scheduleNext(PAUSE_MS);
+    },VISIBLE_MS);
+  }
+
+  if(closeBtn){
+    closeBtn.addEventListener('click',()=>{
+      clearTimeout(hideTimer);
+      clearTimeout(nextTimer);
+      box.classList.remove('show');
+      idx=(idx+1)%promos.length;
+      scheduleNext(1400);
+    });
+  }
+
+  scheduleNext(800);
+})();
 
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
@@ -877,9 +1042,7 @@ const textosLegales={
     <p>De acuerdo a la Ley 18.331, tenés derecho a acceder, rectificar, actualizar o solicitar la eliminación de tus datos personales. Para ejercerlos, escribinos al WhatsApp <strong>094 437 594</strong>.</p>
     <h4>6. Responsable</h4>
     <p>Responsable del sitio: <strong>Ramiro Furtado</strong> — San Gregorio de Polanco, Tacuarembó, Uruguay 🇺🇾.</p>
-    <p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`
-  }
-};
+    <p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`  } };
 
 document.querySelectorAll('[data-legal]').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -961,11 +1124,9 @@ function responderSanGregorio(texto){
     return "Podés ver el <b>clima en vivo</b> 🌞 en el widget de arriba de la página, actualizado automáticamente desde Open-Meteo para San Gregorio de Polanco.";
   }
   if(t.includes("politica")||t.includes("política")||t.includes("privacidad")||t.includes("legal")||t.includes("datos")){
-    return "Podés leer nuestras <b>Políticas de uso</b> y <b>Privacidad legal</b> al pie de la página, con enlaces directos. 📘🔒";
-  }
+    return "Podés leer nuestras <b>Políticas de uso</b> y <b>Privacidad legal</b> al pie de la página, con enlaces directos. 📘🔒";  }
   if(t.includes("gracias")||t.includes("chau")||t.includes("adiós")||t.includes("adios")){
-    return "¡De nada! 🙌 Gracias por escribir. Si necesitás algo más, acá estamos. 🇺🇾";
-  }
+    return "¡De nada! 🙌 Gracias por escribir. Si necesitás algo más, acá estamos. 🇺🇾"; }
   return "Sobre <b>San Gregorio de Polanco (Tacuarembó, Uruguay)</b> 🇺🇾 puedo contarte de <b>alojamientos, ubicación, playas, MAAV, El Polanqueño, Club de Pescadores, clubes de fútbol, esturiones, estancias, balsa, bote, puente 🌉, ómnibus, comida, acampada o grupo de WhatsApp</b>. Para consultas directas con Ramiro escribí al "+wa+".";}
 function sgSendText(texto){
   const limpio=texto.trim();if(!limpio)return;
