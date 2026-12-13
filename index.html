@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061323">
-<meta name="description" content="San Gregorio de Polanco: grupo de WhatsApp, servicios, trabajos, radio, clima, información, novedades, deliverys y consultas para acampar.">
-<title>San Gregorio de Polanco | Ramiro Furtado</title>
+<meta name="description" content="San Gregorio de Polanco: grupo de WhatsApp, alojamientos, servicios, trabajos, radio, clima, información, novedades, deliverys y consultas para acampar.">
+<title>San Gregorio de Polanco</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--azul:#08bdf5;--azul2:#087fae;--verde:#00ff88;--fondo:#061323;--card:#0b1b2e;--texto:#fff;--sub:#b5c7d9;--border:#164365}
@@ -32,8 +32,8 @@ header:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;
 .logo-icon{width:45px;height:45px;border:2px solid var(--azul);border-radius:13px;display:grid;place-items:center;font-size:24px;background:#061b2c;box-shadow:0 0 15px #08bdf566;overflow:hidden}
 .logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .logo span b{color:var(--azul)}
-nav{display:flex;align-items:center;gap:20px}
-nav a{color:var(--sub);font-size:12px;font-weight:800;text-transform:uppercase;position:relative;transition:.25s}
+nav{display:flex;align-items:center;gap:18px}
+nav a{color:var(--sub);font-size:12px;font-weight:800;text-transform:uppercase;position:relative;transition:.25s;white-space:nowrap}
 nav a:after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--azul);transition:.25s}
 nav a:hover{color:var(--azul)}nav a:hover:after{width:100%}
 .menu{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
@@ -49,25 +49,13 @@ nav a:hover{color:var(--azul)}nav a:hover:after{width:100%}
 @keyframes glow{to{opacity:.35}}
 .hero-text{max-width:680px;position:relative;z-index:2;animation:rise 1s both}
 @keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#bdf5ff;border:1px solid #08bdf577;background:#061b2caa;padding:8px 13px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1.2px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 12px var(--verde);animation:pulse 1.5s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px #00ff8800}}
 .hero h1{font-size:clamp(36px,6.5vw,68px);line-height:1.02;font-weight:950;margin:18px 0 14px;letter-spacing:-1.5px;text-shadow:0 5px 25px #0009}
 .hero h1 span{color:var(--azul);display:block}
-.hero p.typing-box{font-size:clamp(14px,2vw,18px);line-height:1.65;color:#d1e5f2;max-width:600px;min-height:84px}
+.hero p.typing-box{font-size:clamp(14px,2vw,18px);line-height:1.65;color:#d1e5f2;max-width:600px;min-height:84px;font-weight:800;letter-spacing:.3px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .cursor{display:inline-block;width:2px;height:1.1em;background:var(--azul);margin-left:3px;vertical-align:middle;animation:blink .8s infinite}
 @keyframes blink{50%{opacity:0}}
-
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;font-size:13px;font-weight:900;transition:.25s;border:1px solid var(--azul);background:var(--azul);color:#001321;box-shadow:0 0 18px #08bdf544;cursor:pointer}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #08bdf566}
-.btn.outline{background:#061323aa;color:#dff9ff}
-.btn.wa-btn{background:#25d366;border-color:#25d366;color:#001f0d;box-shadow:0 0 18px #25d36644}
-.btn.wa-btn:hover{box-shadow:0 8px 25px #25d36666}
 .hero-meta{color:#b5c7d9;font-size:12px;margin-top:18px}
-.hero-meta strong{color:#fff}
 
-/* ===== WIDGETS SIN MARGEN NI FONDO: RELOJ · CLIMA | RADIO · SUGERENCIA ===== */
 .widgets{width:100%;max-width:none;margin:0;padding:0}
 .widget-panel{width:100%;background:transparent;backdrop-filter:none;border:none;border-radius:0;box-shadow:none;display:grid;grid-template-columns:repeat(2,1fr);overflow:visible;position:relative}
 .widget-cell{position:relative;min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 10px;border:none;transition:background .25s ease}
@@ -114,7 +102,6 @@ radio-player{display:block;width:100%;height:100%}
 .card h3{font-size:15px;margin-bottom:6px;color:#fff}
 .card p{font-size:12.5px;line-height:1.55;color:var(--sub)}
 
-/* ===== CARRUSEL DE SUGERENCIAS ===== */
 .carousel-wrap{position:relative}
 .carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 8px;scrollbar-width:none}
 .carousel-track::-webkit-scrollbar{display:none}
@@ -126,6 +113,22 @@ radio-player{display:block;width:100%;height:100%}
 .sug-link{font-size:11.5px;font-weight:900;color:var(--azul);display:inline-flex;align-items:center;gap:5px;margin-top:4px;cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .sug-link:hover{color:var(--verde)}
 
+.aloj-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}
+.aloj-track::-webkit-scrollbar{display:none}
+.aloj-card{flex:0 0 calc(33.333% - 10px);min-width:250px;scroll-snap-align:start;background:linear-gradient(155deg,rgba(11,27,46,.96),rgba(8,34,56,.88));border:1px solid #19527a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.aloj-card:hover{transform:translateY(-4px);border-color:var(--azul);box-shadow:0 12px 28px rgba(8,189,245,.2)}
+.aloj-thumb{height:135px;background:#08283e;position:relative;border-bottom:1px solid rgba(8,189,245,.25);overflow:hidden}
+.aloj-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.aloj-card:hover .aloj-thumb img{transform:scale(1.05)}
+.aloj-body{padding:15px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.aloj-tipo{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:var(--verde)}
+.aloj-card h3{font-size:15.5px;color:#fff;line-height:1.25}
+.aloj-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;color:#e6f7ff}
+.aloj-rating{color:#ffd54f}
+.aloj-precio{color:var(--azul);font-family:monospace;font-size:12.5px}
+.aloj-wa{margin-top:6px;font-size:12px;font-weight:900;color:var(--azul);display:inline-flex;align-items:center;gap:5px}
+.aloj-wa:hover{color:var(--verde)}
+
 .camp{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
 .camp-image{min-height:340px;height:100%;border-radius:18px;border:1px solid var(--border);background:linear-gradient(0deg,#061323aa,transparent 55%),url("https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85") center/cover;box-shadow:0 15px 35px #0005;position:relative;overflow:hidden}
 .camp-image:after{content:"NATURALEZA · TRANQUILIDAD · AIRE LIBRE";position:absolute;bottom:20px;left:20px;font-size:12px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000}
@@ -135,20 +138,17 @@ radio-player{display:block;width:100%;height:100%}
 .checks li{font-size:13px;color:#d6e7f3;display:flex;gap:10px;align-items:center}
 .checks b{color:var(--verde);font-size:16px}
 
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;font-size:13px;font-weight:900;transition:.25s;border:1px solid var(--azul);background:var(--azul);color:#001321;box-shadow:0 0 18px #08bdf544;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #08bdf566}
+.btn.wa-btn{background:#25d366;border-color:#25d366;color:#001f0d;box-shadow:0 0 18px #25d36644}
+.btn.wa-btn:hover{box-shadow:0 8px 25px #25d36666}
+
 .callout{margin:8px 5% 60px;padding:32px;border:1px solid var(--azul);border-radius:18px;background:linear-gradient(120deg,#08243aee,#0b1b2eee);box-shadow:0 10px 35px #08bdf51a;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .callout h2{font-size:clamp(21px,3vw,30px);margin-bottom:8px}
 .callout p{color:var(--sub);font-size:13px}
 
 .contact-section{background:linear-gradient(180deg,#07182a,#06101e);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .contact-inner{max-width:1050px;margin:auto;padding:60px 5%}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.contact-card{background:rgba(11,27,46,.9);border:1px solid var(--border);border-radius:16px;padding:25px;transition:.3s}
-.contact-card:hover{border-color:var(--azul);box-shadow:0 10px 28px #08bdf51c}
-.contact-card h3{font-size:17px;margin-bottom:10px}
-.contact-card p{font-size:13px;color:var(--sub);line-height:1.6}
-.phone{font-size:clamp(26px,4vw,38px);font-weight:950;color:var(--azul);letter-spacing:1px;margin:13px 0}
-.info-line{margin-top:12px;padding:11px 12px;border:1px solid #164365;border-radius:9px;background:#061323;color:#c8d9e7;font-size:12px}
-
 .wa-form-box{margin-top:22px;background:rgba(11,27,46,.95);border:1px solid #08bdf566;border-radius:16px;padding:26px;box-shadow:0 10px 30px #0004}
 .wa-form-box h3{font-size:17px;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .wa-form-box p{font-size:13px;color:var(--sub);margin-bottom:16px}
@@ -157,16 +157,59 @@ radio-player{display:block;width:100%;height:100%}
 .wa-input:focus,.wa-select:focus,.wa-textarea:focus{border-color:var(--azul);box-shadow:0 0 12px #08bdf533}
 .wa-textarea{resize:vertical;min-height:85px;margin-bottom:14px}
 
-footer{border-top:1px solid var(--border);padding:26px 5% 120px;text-align:center;background:#040d18;color:var(--sub);font-size:12px;line-height:1.8}
-footer strong{display:block;color:#fff;margin-top:4px}
-.footer-logo{display:flex;justify-content:center;margin-bottom:10px}
+/* ===== LIBRO DE IMÁGENES ===== */
+.banner-final{max-width:720px;margin:28px auto 56px;padding:0 14px;position:relative}
+.book{position:relative;padding:11px;border-radius:15px;
+  background:linear-gradient(160deg,#154a72,#0a2137 42%,#0d2c48 78%,#123b5e);
+  border:1px solid rgba(8,189,245,.55);
+  box-shadow:0 22px 48px rgba(0,0,0,.62),inset 0 0 0 1px rgba(8,189,245,.16),0 0 46px rgba(8,189,245,.1),
+             0 3px 0 rgba(231,218,190,.5),0 5px 0 rgba(8,26,44,.95),0 8px 22px rgba(0,0,0,.55)}
+.book:after{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:15px;height:40px;z-index:5;
+  background:linear-gradient(180deg,#0fc4ff,#087fae);border-radius:2px 2px 0 0;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);box-shadow:0 5px 12px rgba(0,0,0,.45)}
+.book-inner{position:relative;border-radius:10px;overflow:hidden;background:#0a1d31}
+.book-spread{display:none;position:relative;perspective:1600px}
+.book-spread.active{display:block;animation:bookOpen .6s cubic-bezier(.2,.7,.3,1) both}
+@keyframes bookOpen{from{opacity:.1;transform:rotateY(-12deg) scale(.985);transform-origin:left center;filter:brightness(1.25)}
+to{opacity:1;transform:none;filter:brightness(1)}}
+.book-page-img{display:flex;align-items:center;justify-content:center;padding:22px;min-height:280px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.62),transparent 62%),
+             repeating-linear-gradient(180deg,rgba(0,0,0,.02) 0 2px,transparent 2px 4px),
+             linear-gradient(180deg,#f8f1e0,#f0e5cd 55%,#e5d7b8)}
+.book-page-img img{display:block;max-width:100%;max-height:min(72vh,500px);width:auto;height:auto;
+  object-fit:contain;background:#fff;border-radius:6px;border:6px solid #fff;
+  box-shadow:0 12px 28px rgba(58,38,16,.4);transition:transform .35s ease,box-shadow .35s ease}
+.book-page-img img:hover{transform:scale(1.015);box-shadow:0 16px 34px rgba(58,38,16,.48)}
+.book-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(8,189,245,.85);background:rgba(6,19,35,.94);color:#dff8ff;font-size:20px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;transition:.22s;box-shadow:0 5px 16px rgba(0,0,0,.6);font-family:inherit}
+.book-arrow:hover{background:var(--azul);color:#001321;transform:translateY(-50%) scale(1.1)}
+.book-arrow.prev{left:-9px}
+.book-arrow.next{right:-9px}
+.book-footer-bar{margin-top:13px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:11px;font-weight:800;color:#9bc7e2}
+.book-dots{display:flex;gap:6px}
+.book-dot{width:8px;height:8px;border-radius:50%;background:#1d4d70;border:0;cursor:pointer;padding:0;transition:.2s}
+.book-dot.active{background:var(--azul);transform:scale(1.25);box-shadow:0 0 10px rgba(8,189,245,.8)}
 
+@media(max-width:680px){
+  .banner-final{max-width:100%;margin:22px auto 44px;padding:0 10px}
+  .book{padding:9px;border-radius:13px}
+  .book:after{height:32px;width:13px}
+  .book-page-img{padding:14px;min-height:200px}
+  .book-page-img img{max-height:65vh;border-width:5px}
+  .book-arrow{width:30px;height:30px;font-size:17px}
+  .book-arrow.prev{left:-6px}
+  .book-arrow.next{right:-6px}
+}
+
+footer{border-top:1px solid var(--border);padding:26px 5% 120px;text-align:center;background:#040d18;color:var(--sub);font-size:12px;line-height:1.8}
+footer strong{display:block;color:#fff;margin-top:8px}
+.footer-logo{display:flex;justify-content:center;margin-bottom:10px}
 .footer-legal{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;font-size:11.5px}
 .footer-legal button{background:none;border:0;color:#8fb4cf;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:underline;transition:.2s;padding:2px 0}
 .footer-legal button:hover{color:var(--azul)}
 .footer-legal span{color:#3a5a75}
 
-/* CHATBOT LEVANTADO PARA NO MEZCLARSE CON LOS BOTONES DEL CELULAR */
 .sg-bot-btn{position:fixed;right:18px;bottom:72px;z-index:99;background:var(--azul);color:#001321;border:2px solid #fff;border-radius:50px;padding:12px 18px;font-size:12px;font-weight:900;letter-spacing:.4px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(8,189,245,.65);animation:pulseBot 2.2s infinite;cursor:pointer;transition:.25s}
 .sg-bot-btn:hover{transform:scale(1.06);background:#fff}
 
@@ -209,7 +252,7 @@ footer strong{display:block;color:#fff;margin-top:4px}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
 @media(max-width:920px){
-  nav{gap:13px}
+  nav{gap:11px}
   nav a{font-size:10px}
 }
 @media(max-width:680px){
@@ -232,6 +275,11 @@ footer strong{display:block;color:#fff;margin-top:4px}
   .sug-card{flex:0 0 calc(50% - 5px);padding:14px 12px;border-radius:13px;gap:8px;min-height:158px}
   .sug-card h3{font-size:13.5px}
   .sug-card p{font-size:11.5px;line-height:1.45}
+  .aloj-card{flex:0 0 calc(50% - 6px);min-width:165px;border-radius:13px}
+  .aloj-thumb{height:105px}
+  .aloj-body{padding:11px 12px;gap:6px}
+  .aloj-card h3{font-size:13.5px}
+  .aloj-meta{flex-direction:column;align-items:flex-start;gap:2px;font-size:11px}
   .camp{grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
   .camp-image{min-height:220px;border-radius:14px}
   .camp-image:after{bottom:10px;left:10px;font-size:9px;letter-spacing:.5px}
@@ -242,7 +290,7 @@ footer strong{display:block;color:#fff;margin-top:4px}
   .camp-copy .btn{padding:10px 12px;font-size:11px;width:100%}
   .callout{margin:0 4% 48px;padding:22px;flex-direction:column;align-items:flex-start}
   .callout .btn{width:100%}
-  .contact-grid,.wa-form-row{grid-template-columns:1fr}
+  .wa-form-row{grid-template-columns:1fr}
   .contact-inner{padding:48px 4%}
   .sg-chat-win{right:14px;bottom:132px;height:56vh}
   .sg-bot-btn{right:14px;bottom:68px}
@@ -260,21 +308,21 @@ footer strong{display:block;color:#fff;margin-top:4px}
   <a href="#inicio">Inicio</a>
   <a href="#servicios">Servicios</a>
   <a href="#sugerencias">Sugerencias</a>
+  <a href="#alojamientos">Alojamientos</a>
   <a href="#acampada">Acampada</a>
   <a href="#contacto">Contacto</a>
 </nav>
 </header>
 
-<div class="marquee"><div class="marquee-track"><span>🌅 SAN GREGORIO DE POLANCO</span><span>💬 GRUPO DE WHATSAPP</span><span>🛠️ SERVICIOS Y TRABAJOS</span><span>🛵 DELIVERY A SU SERVICIO</span><span>📻 RADIO Y CLIMA EN VIVO</span><span>🌅 SAN GREGORIO DE POLANCO</span><span>💬 GRUPO DE WHATSAPP</span><span>🛠️ SERVICIOS Y TRABAJOS</span><span>🛵 DELIVERY A SU SERVICIO</span><span>📻 RADIO Y CLIMA EN VIVO</span></div></div>
+<div class="marquee"><div class="marquee-track"><span>🌅 SAN GREGORIO DE POLANCO</span><span>💬 GRUPO DE WHATSAPP</span><span>🏨 ALOJAMIENTOS Y POSADAS</span><span>🛠️ SERVICIOS Y TRABAJOS</span><span>🛵 DELIVERY A SU SERVICIO</span><span>📻 RADIO Y CLIMA EN VIVO</span><span>🌅 SAN GREGORIO DE POLANCO</span><span>💬 GRUPO DE WHATSAPP</span><span>🏨 ALOJAMIENTOS Y POSADAS</span><span>🛠️ SERVICIOS Y TRABAJOS</span><span>🛵 DELIVERY A SU SERVICIO</span><span>📻 RADIO Y CLIMA EN VIVO</span></div></div>
 
 <main>
 <section class="hero" id="inicio"><div class="hero-text">
 <h1>SAN GREGORIO <span>DE POLANCO</span></h1>
 <p class="typing-box"><span id="typedParagraph"></span><span class="cursor"></span></p>
-<strong>🌞</strong> · San Gregorio de Polanco, Tacuarembó, Uruguay</div>
-</section>
 
-<!-- 2x2 SIN MÁRGENES NI BORDES: RELOJ + CLIMA | RADIO + SUGERENCIA -->
+</div></section>
+
 <div class="widgets">
   <div class="widget-panel">
     <div class="widget-cell" id="reloj-lluvia">
@@ -316,13 +364,13 @@ footer strong{display:block;color:#fff;margin-top:4px}
 </div></section>
 
 <section class="section" id="sugerencias" style="padding-top:10px">
-<div class="heading reveal"><div class="kicker">✉️ Recomendaciones locales</div><b>SUGERENCIAS </b><p>⏩️⏩️</p></div>
+<div class="heading reveal"><div class="kicker">✉️ Recomendaciones locales</div><b>SUGERENCIAS </b><p>⏪️⏩️</p></div>
 
 <div class="carousel-wrap reveal" id="sugCarousel">
   <div class="carousel-track" id="sugTrack">
     <article class="sug-card">
       <div>
- <span class="sug-badge">📰 Prensa Local</span>
+        <span class="sug-badge">📰 Prensa Local</span>
         <h3>El Polanqueño</h3>
         <p>Noticias, actualidad, avisos y vida social de San Gregorio de Polanco y la región.</p>
       </div>
@@ -358,7 +406,7 @@ footer strong{display:block;color:#fff;margin-top:4px}
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">🐎 Campo y Descanso</span>
+        <span class="sug-badge">🐎 Campo Descanso</span>
         <h3>Estancias</h3>
         <p>Entornos rurales, monte nativo y tranquilos establecimientos en los alrededores de San Gregorio.</p>
       </div>
@@ -422,6 +470,17 @@ footer strong{display:block;color:#fff;margin-top:4px}
 </div>
 </section>
 
+<section class="section" id="alojamientos" style="padding-top:10px">
+  <div class="heading reveal">
+    <div class="kicker">Dónde quedarse</div>
+    <h2>ALOJAMIENTOS</h2>
+    <p>⏪️⏩️</p>
+  </div>
+  <div class="carousel-wrap reveal" id="alojCarousel">
+    <div class="aloj-track" id="alojTrack"></div>
+  </div>
+</section>
+
 <section class="section" id="acampada"><div class="camp">
 <div class="camp-image reveal"></div>
 <div class="camp-copy reveal"><div class="kicker">Descubrí y disfrutá</div><h2>UN LUGAR APARTADO Y TRANQUILO PARA ACAMPAR</h2><p>¿Estás buscando un lugar para descansar y disfrutar de la naturaleza? Consultá con Ramiro por información sobre un espacio tranquilo para acampar.</p>
@@ -432,8 +491,7 @@ footer strong{display:block;color:#fff;margin-top:4px}
 <section class="callout reveal" id="nosotros"><div><h2>¡UNITE A NUESTRO GRUPO!</h2><p>Sumate a la comunidad y mantenete informado sobre San Gregorio de Polanco.</p></div><a class="btn" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20me%20interesa%20unirme%20al%20grupo." target="_blank" rel="noopener">💚 QUIERO UNIRME</a></section>
 
 <section class="contact-section" id="contacto"><div class="contact-inner">
-<div class="heading reveal"><div class="kicker">Estamos a tu disposición</div><h2>CONTACTO</h2>
-
+<div class="heading reveal"><div class="kicker">Estamos a tu disposición</div><h2>CONTACTO</h2></div>
 
 <div class="wa-form-box reveal">
 <h3>💬 MINI FORMULARIO DE CONSULTA DIRECTA AL WHATSAPP</h3>
@@ -443,6 +501,7 @@ footer strong{display:block;color:#fff;margin-top:4px}
 <input class="wa-input" type="text" id="waNombre" placeholder="Tu nombre" required>
 <select class="wa-select" id="waMotivo">
 <option value="Grupo de WhatsApp">💬 Unirme al Grupo de WhatsApp</option>
+<option value="Alojamientos">🏨 Alojamientos</option>
 <option value="Servicios y trabajos">🛠️ Servicios y trabajos</option>
 <option value="Deliverys">🛵 Deliverys</option>
 <option value="Acampada">🏕️ Lugar para acampar</option>
@@ -452,42 +511,63 @@ footer strong{display:block;color:#fff;margin-top:4px}
 </div>
 <textarea class="wa-textarea" id="waMensaje" placeholder="Escribí acá tu consulta para Ramiro..." required></textarea>
 <button type="submit" class="btn wa-btn">📲 ENVIAR CONSULTA POR WHATSAPP</button>
-</form>
-</div>
-</div></section>
+</form></div></div></section>
+
+<section class="banner-final reveal" id="finalCarousel">
+  <div class="book">
+    <div class="book-inner">
+
+      <div class="book-spread active">
+        <div class="book-page-img">
+          <img src="https://i.ibb.co/m5dnpZZk/Screenshot-20261213-042533-Chrome.jpg" alt="San Gregorio de Polanco" loading="lazy" onerror="this.onerror=null;this.src='https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg';">
+        </div>
+      </div>
+
+      <div class="book-spread">
+        <div class="book-page-img">
+          <img src="https://i.ibb.co/C3HV8Zrq/Screenshot-20261212-233422-Instagram.jpg" alt="San Gregorio de Polanco" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85';">
+        </div>
+      </div>
+
+    </div>
+    <button type="button" class="book-arrow prev" id="bookPrev" aria-label="Imagen anterior">‹</button>
+    <button type="button" class="book-arrow next" id="bookNext" aria-label="Imagen siguiente">›</button>
+  </div>
+
+  <div class="book-footer-bar">
+    <span id="bookCounter">Imagen 1 / 2</span>
+    <div class="book-dots" id="bookDots"></div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="footer-logo">
     <a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span></a>
-  
+  </div>
   <strong>SAN GREGORIO DE POLANCO · TACUAREMBÓ, URUGUAY</strong>
-  <p>Un espacio para estar comunicados</p></div>
+  <p>Un espacio para estar comunicados</p>
   <div class="footer-legal">
     <button type="button" data-legal="uso">Políticas de uso</button>
     <span>·</span>
-    <button type="button" data-legal="privacidad">Privacidad legal</button>
-  </div>
-</footer>
+    <button type="button" data-legal="privacidad">Privacidad legal</button></div></footer>
 
 <button class="sg-bot-btn" id="sgBotToggle" aria-label="Abrir chat de San Gregorio">💬 Chat San Gregorio</button>
 
 <div class="sg-chat-win" id="sgChatWin" role="dialog" aria-label="Chat de San Gregorio de Polanco">
   <div class="sg-chat-head">
     <div>
-      <strong>🌊 San Gregorio · Chat</strong>
-      <span class="sg-chat-sub">Tacuarembó, Uruguay 🇺🇾 · Datos y consultas</span>
-    </div>
-    <button type="button" class="sg-chat-close" id="sgBotClose" aria-label="Cerrar chat">✕</button>
+  <strong>🌊 San Gregorio · Chat</strong> </div>
+    <button type="button" class="sg-chat-close" id="sgBotClose" aria-label="Cerrar chat">X</button>
   </div>
   <div class="sg-chat-body" id="sgBotMsgs">
-    <div class="bot-b">¡Hola! 👋 Soy el chat de <b>San Gregorio de Polanco, Tacuarembó, Uruguay</b> 🇺🇾. Preguntame por ubicación, playas, balsa, ómnibus, comida, acampada o el grupo de WhatsApp.</div>
+    <div class="bot-b">¡Hola! 👋 Soy el Asistente Preguntame lo q nesesites o usa los botones </div>
   </div>
   <div class="sg-chat-chips">
+    <button type="button" onclick="sgSendText('Alojamientos')">🏨 Alojamientos</button>
     <button type="button" onclick="sgSendText('Ubicación')">📍 Ubicación</button>
     <button type="button" onclick="sgSendText('Playas y Museo')">🎨 Playas y MAAV</button>
     <button type="button" onclick="sgSendText('Balsa')">⛴️ Balsa</button>
-    <button type="button" onclick="sgSendText('Ómnibus')">🚌 Ómnibus</button>
     <button type="button" onclick="sgSendText('Comida y Delivery')">🍔 Comida</button>
     <button type="button" onclick="sgSendText('Acampada y Grupo')">🏕️ Grupo / Acampar</button>
   </div>
@@ -514,12 +594,9 @@ footer strong{display:block;color:#fff;margin-top:4px}
 
 <div class="modal-sug" id="modalLegal">
   <div class="modal-sug-box">
-    <button type="button" class="modal-sug-close" id="cerrarModalLegal">✕</button>
+    <button type="button" class="modal-sug-close" id="cerrarModalLegal">X</button>
     <h3 id="legalTitulo"></h3>
-    <div class="legal-text" id="legalContenido"></div>
-  </div>
-</div>
-
+    <div class="legal-text" id="legalContenido"></div> </div></div>
 <script>
 const menu=document.getElementById('menuToggle'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',open?'true':'false')});
@@ -528,7 +605,6 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-/* ===== CARRUSEL DE SUGERENCIAS ===== */
 (function(){
   const track=document.getElementById('sugTrack');
   const wrap=document.getElementById('sugCarousel');
@@ -539,31 +615,134 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     const card=cards[0];
     if(!card)return 300;
     const gap=parseFloat(getComputedStyle(track).gap)||14;
-    return (card.offsetWidth+gap)*2;
-  }
+    return (card.offsetWidth+gap)*2; }
   function slideNext(){
     const maxScroll=track.scrollWidth-track.clientWidth-4;
+    if(maxScroll<=0)return;
     if(track.scrollLeft>=maxScroll){track.scrollTo({left:0,behavior:'smooth'});}
-    else{track.scrollBy({left:getStep(),behavior:'smooth'});}
-  }
-
-  let timer=setInterval(slideNext,5200);
+else{track.scrollBy({left:getStep(),behavior:'smooth'});}  }
+ let timer=setInterval(slideNext,5200);
   function pause(){clearInterval(timer);}
   function resume(){clearInterval(timer);timer=setInterval(slideNext,5200);}
   wrap.addEventListener('mouseenter',pause);
   wrap.addEventListener('mouseleave',resume);
   wrap.addEventListener('touchstart',pause,{passive:true});
-  wrap.addEventListener('touchend',resume,{passive:true});
+  wrap.addEventListener('touchend',resume,{passive:true}); })();
+(function(){
+  const fotoBase="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg";
+  const fotoCampo="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80";
+
+  const alojamientos=[
+    {nombre:"Hostel San Gregorio",etiqueta:"Hostel",foto:fotoBase,rating:"4.1 ★",resenas:"(376)",precio:""},
+    {nombre:"Hotel Buena Vista",etiqueta:"Hotel",foto:fotoBase,rating:"4.2 ★",resenas:"(136)",precio:""},
+    {nombre:"Lugarcito",etiqueta:"Alojamiento",foto:fotoCampo,rating:"4.6 ★",resenas:"(322)",precio:""},
+    {nombre:"Hostal Posada Del Hum",etiqueta:"Hostal / Posada",foto:fotoBase,rating:"4.3 ★",resenas:"(3)",precio:""},
+    {nombre:"Chacra Once Robles",etiqueta:"Chacra",foto:fotoCampo,rating:"4.6 ★",resenas:"(270)",precio:""},
+    {nombre:"San Gregorio De Polanco",etiqueta:"Zona y Alojamiento",foto:fotoBase,rating:"4.7 ★",resenas:"(274)",precio:""},
+    {nombre:"Sansu Camp",etiqueta:"Camp / Aire libre",foto:fotoCampo,rating:"4.6 ★",resenas:"",precio:""},
+    {nombre:"Hotel Los Médanos",etiqueta:"Hotel",foto:fotoBase,rating:"4.3 ★",resenas:"(940)",precio:""},
+    {nombre:"BALI HOTEL BOUTIQUE",etiqueta:"Hotel Boutique",foto:fotoBase,rating:"4.3 ★",resenas:"(331)",precio:"UYU 4,932"}
+  ];
+
+  const track=document.getElementById("alojTrack");
+  const wrap=document.getElementById("alojCarousel");
+  if(!track)return;
+
+  track.innerHTML=alojamientos.map(item=>{
+    const msg=encodeURIComponent(`Hola Ramiro, quiero consultar por alojamiento en ${item.nombre} (San Gregorio de Polanco).`);
+    return `
+      <article class="aloj-card">
+        <div class="aloj-thumb">
+          <img src="${item.foto}" alt="${item.nombre}" loading="lazy">
+        </div>
+        <div class="aloj-body">
+          <span class="aloj-tipo">${item.etiqueta}</span>
+          <h3>${item.nombre}</h3>
+          <div class="aloj-meta">
+            <span class="aloj-rating">${item.rating} ${item.resenas}</span>
+            ${item.precio?`<span class="aloj-precio">${item.precio}</span>`:""}
+          </div>
+          <a class="aloj-wa" href="https://wa.me/59894437594?text=${msg}" target="_blank" rel="noopener">
+            Consultar por WhatsApp →
+          </a>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  function slideAloj(){
+    const maxScroll=track.scrollWidth-track.clientWidth-4;
+    if(maxScroll<=0)return;
+    if(track.scrollLeft>=maxScroll){track.scrollTo({left:0,behavior:"smooth"});}
+    else{track.scrollBy({left:track.clientWidth*0.65,behavior:"smooth"});}
+  }
+
+  let timer=setInterval(slideAloj,5500);
+  if(wrap){
+    wrap.addEventListener("mouseenter",()=>clearInterval(timer));
+    wrap.addEventListener("mouseleave",()=>{clearInterval(timer);timer=setInterval(slideAloj,5500);});
+    wrap.addEventListener("touchstart",()=>clearInterval(timer),{passive:true});
+    wrap.addEventListener("touchend",()=>{clearInterval(timer);timer=setInterval(slideAloj,5500);},{passive:true});
+  }
 })();
 
-const textoHero = "Unite a nuestra comunidad de WhatsApp y mantenete informado. Un espacio para compartir servicios, trabajos, información, novedades y mucho más.";
-const elTyped = document.getElementById('typedParagraph');
-let idx = 0;
-function escribirHero() { if (idx < textoHero.length) { elTyped.textContent += textoHero.charAt(idx); idx++; setTimeout(escribirHero, 32); } }
-setTimeout(escribirHero, 400);
+/* ===== LIBRO DE IMÁGENES ===== */
+(function(){
+  const wrap=document.getElementById("finalCarousel");
+  if(!wrap)return;
+  const spreads=Array.from(wrap.querySelectorAll(".book-spread"));
+  const dotsBox=document.getElementById("bookDots");
+  const counter=document.getElementById("bookCounter");
+  const prevBtn=document.getElementById("bookPrev");
+  const nextBtn=document.getElementById("bookNext");
+  if(!spreads.length||!dotsBox)return;
+
+  spreads.forEach((_,i)=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="book-dot"+(i===0?" active":"");
+    b.setAttribute("aria-label","Ir a imagen "+(i+1));
+    b.addEventListener("click",()=>{show(i);resetTimer();});
+    dotsBox.appendChild(b);
+  });
+  const dots=Array.from(dotsBox.children);
+
+  let current=0;
+  function show(i){
+    current=(i+spreads.length)%spreads.length;
+    spreads.forEach((s,k)=>s.classList.toggle("active",k===current));
+    dots.forEach((d,k)=>d.classList.toggle("active",k===current));
+    if(counter)counter.textContent="Imagen "+(current+1)+" / "+spreads.length;
+  }
+
+  let timer=setInterval(()=>show(current+1),6000);
+  function resetTimer(){clearInterval(timer);timer=setInterval(()=>show(current+1),6000);}
+
+  if(prevBtn)prevBtn.addEventListener("click",()=>{show(current-1);resetTimer();});
+  if(nextBtn)nextBtn.addEventListener("click",()=>{show(current+1);resetTimer();});
+  wrap.addEventListener("mouseenter",()=>clearInterval(timer));
+  wrap.addEventListener("mouseleave",resetTimer);
+  wrap.addEventListener("touchstart",()=>clearInterval(timer),{passive:true});
+  wrap.addEventListener("touchend",resetTimer,{passive:true});
+
+  let sx=null;
+  wrap.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
+  wrap.addEventListener("touchend",e=>{
+    if(sx===null)return;
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>45){show(current+(dx<0?1:-1));resetTimer();}
+    sx=null;
+  },{passive:true});
+})();
+
+const textoHero="Unite a nuestra comunidad de WhatsApp y mantenete informado. Un espacio para compartir servicios, trabajos, información, novedades y mucho más.";
+const elTyped=document.getElementById('typedParagraph');
+let idx=0;
+function escribirHero(){if(idx<textoHero.length){elTyped.textContent+=textoHero.charAt(idx);idx++;setTimeout(escribirHero,32);}}
+setTimeout(escribirHero,400);
 
 (function(){
-  const reloj=document.getElementById("reloj-lluvia"); if(!reloj)return;
+  const reloj=document.getElementById("reloj-lluvia");if(!reloj)return;
   const horaEl=reloj.querySelector("#hora"),fechaEl=reloj.querySelector("#fecha"),canvas=reloj.querySelector("canvas");
   if(!horaEl||!fechaEl||!canvas)return;
   const ctx=canvas.getContext("2d");
@@ -600,7 +779,7 @@ if(!customElements.get("radio-player")){
 }
 
 const CLIMA_CACHE_KEY="sgp_clima_v1";
-function renderClimaDatos(contenedor, d){
+function renderClimaDatos(contenedor,d){
   const hora=new Date().toLocaleTimeString("es-UY",{hour:"2-digit",minute:"2-digit",timeZone:"America/Montevideo"});
   contenedor.innerHTML='<div class="clima-body"><div><div class="clima-temp">'+d.temp+'°C</div><div class="clima-desc-small" style="animation:fadeInText .6s ease">'+d.texto+'</div></div><div class="clima-icon">'+d.icono+'</div></div><div class="clima-detalles"><div>💨 Viento: '+d.viento+' km/h</div><div>💧 Humedad: '+d.humedad+'%</div><div>🌡️ Sensación: '+d.sens+'°C</div><div>🕒 Act.: '+(d.hora||hora)+' hs</div></div>';
 }
@@ -672,11 +851,11 @@ const textosLegales={
     titulo:"📘 Políticas de uso",
     html:`<p>Bienvenido/a al sitio informativo de <strong>San Gregorio de Polanco</strong> (Tacuarembó, Uruguay 🇺🇾), gestionado por Ramiro Furtado.</p>
     <h4>1. Objeto del sitio</h4>
-    <p>Este sitio tiene como finalidad difundir información de interés comunitario sobre San Gregorio de Polanco: servicios, trabajos, deliverys, novedades, clima, radio, sugerencias y datos turísticos.</p>
+    <p>Este sitio tiene como finalidad difundir información de interés comunitario sobre San Gregorio de Polanco: alojamientos, servicios, trabajos, deliverys, novedades, clima, radio, sugerencias y datos turísticos.</p>
     <h4>2. Uso permitido</h4>
     <p>El contenido puede ser consultado libremente por vecinos, visitantes y amigos del pueblo. Se prohíbe el uso del sitio para fines ilícitos, la difusión de contenido ofensivo o la suplantación de identidad.</p>
     <h4>3. Exactitud de la información</h4>
-    <p>La información publicada (horarios, servicios, precios, clima, ómnibus, etc.) es de carácter orientativo y puede cambiar sin previo aviso. Se recomienda confirmar los datos por WhatsApp antes de tomar decisiones.</p>
+    <p>La información publicada (alojamientos, tarifas, horarios, servicios, clima, ómnibus, etc.) es de carácter orientativo y puede cambiar sin previo aviso. Se recomienda confirmar los datos por WhatsApp antes de tomar decisiones.</p>
     <h4>4. Enlaces externos</h4>
     <p>El sitio puede contener enlaces a terceros (WhatsApp, Open-Meteo, radios online). No nos hacemos responsables por el contenido o políticas de esos servicios externos.</p>
     <h4>5. Modificaciones</h4>
@@ -725,7 +904,10 @@ function responderSanGregorio(texto){
   const wa=`<a href='https://wa.me/59894437594?text=Hola%20Ramiro%2C%20vengo%20desde%20el%20chat%20de%20San%20Gregorio.' target='_blank' rel='noopener'>WhatsApp 094 437 594</a>`;
 
   if(t.includes("hola")||t.includes("buenas")||t.includes("buen día")||t.includes("buenas tardes")||t.includes("buenas noches")||t.includes("saludos")){
-    return "¡Hola! 👋 Bienvenido/a al chat de <b>San Gregorio de Polanco</b>, Tacuarembó, Uruguay 🇺🇾. Preguntame por <b>ubicación, playas, museo, balsa, ómnibus, comida, acampada o el grupo de WhatsApp</b>.";
+    return "¡Hola! 👋 Bienvenido/a al chat de <b>San Gregorio de Polanco</b>, Tacuarembó, Uruguay 🇺🇾. Preguntame por <b>alojamientos, ubicación, playas, museo, balsa, ómnibus, comida, acampada o el grupo de WhatsApp</b>.";
+  }
+  if(t.includes("aloj")||t.includes("hotel")||t.includes("hostel")||t.includes("posada")||t.includes("hospedaje")||t.includes("chacra")||t.includes("bali")||t.includes("medanos")||t.includes("médanos")||t.includes("buena vista")||t.includes("lugarcito")||t.includes("sansu")){
+    return "En la sección <b>Alojamientos</b> 🏨 figuran opciones como <b>Hostel San Gregorio</b> (4.1 ★), <b>Hotel Buena Vista</b> (4.2 ★), <b>Lugarcito</b> (4.6 ★), <b>Hostal Posada Del Hum</b> (4.3 ★), <b>Chacra Once Robles</b> (4.6 ★), <b>Sansu Camp</b> (4.6 ★), <b>Hotel Los Médanos</b> (4.3 ★) y <b>BALI HOTEL BOUTIQUE</b> (4.3 ★ · UYU 4,932). Consultá disponibilidad con Ramiro: "+wa+".";
   }
   if(t.includes("polanque")||t.includes("diario")||t.includes("periodico")||t.includes("periódico")||t.includes("noticia")){
     return "<b>El Polanqueño</b> 📰 es referencia de noticias y vida local en San Gregorio de Polanco. Para compartir avisos o novedades con la comunidad escribile a Ramiro: "+wa+".";
@@ -769,9 +951,6 @@ function responderSanGregorio(texto){
   if(t.includes("salud")||t.includes("farmacia")||t.includes("hospital")||t.includes("medico")||t.includes("médico")||t.includes("emergencia")){
     return "San Gregorio cuenta con <b>Centro de Salud y farmacias</b> 🏥. Para emergencias llamá al <b>911</b>. Para consultas generales: "+wa+".";
   }
-  if(t.includes("hotel")||t.includes("hospedaje")||t.includes("cab")){
-    return "Hay <b>posadas, cabañas y hospedajes</b> 🏠 en San Gregorio de Polanco. Consultá disponibilidad y precios escribiéndole a Ramiro: "+wa+".";
-  }
   if(t.includes("acampar")||t.includes("camping")||t.includes("grupo")||t.includes("whatsapp")||t.includes("ramiro")||t.includes("unirme")){
     return "Para sumarte al <b>grupo de WhatsApp</b> 💬, pedir <b>deliverys</b> o consultar por el lugar para <b>acampar</b> 🏕️, hablá con <b>Ramiro Furtado</b> al "+wa+".";
   }
@@ -787,19 +966,11 @@ function responderSanGregorio(texto){
   if(t.includes("gracias")||t.includes("chau")||t.includes("adiós")||t.includes("adios")){
     return "¡De nada! 🙌 Gracias por escribir. Si necesitás algo más, acá estamos. 🇺🇾";
   }
-  return "Sobre <b>San Gregorio de Polanco (Tacuarembó, Uruguay)</b> 🇺🇾 puedo contarte de <b>ubicación, playas, MAAV, El Polanqueño, Club de Pescadores, clubes de fútbol, esturiones, estancias, balsa, bote, puente 🌉, ómnibus, comida, acampada o grupo de WhatsApp</b>. Para consultas directas con Ramiro escribí al "+wa+".";
-}
-
+  return "Sobre <b>San Gregorio de Polanco (Tacuarembó, Uruguay)</b> 🇺🇾 puedo contarte de <b>alojamientos, ubicación, playas, MAAV, El Polanqueño, Club de Pescadores, clubes de fútbol, esturiones, estancias, balsa, bote, puente 🌉, ómnibus, comida, acampada o grupo de WhatsApp</b>. Para consultas directas con Ramiro escribí al "+wa+".";}
 function sgSendText(texto){
   const limpio=texto.trim();if(!limpio)return;
   const box=document.getElementById('sgBotMsgs');
   const u=document.createElement('div');u.className='user-b';u.textContent=limpio;box.appendChild(u);box.scrollTop=box.scrollHeight;
-  setTimeout(()=>{const b=document.createElement('div');b.className='bot-b';b.innerHTML=responderSanGregorio(limpio);box.appendChild(b);box.scrollTop=box.scrollHeight;},250);
-}
-
+  setTimeout(()=>{const b=document.createElement('div');b.className='bot-b';b.innerHTML=responderSanGregorio(limpio);box.appendChild(b);box.scrollTop=box.scrollHeight;},250);}
 document.getElementById('sgChatForm').addEventListener('submit',function(e){
-  e.preventDefault();sgSendText(sgInput.value);sgInput.value='';
-});
-</script>
-</body>
-</html>
+e.preventDefault();sgSendText(sgInput.value);sgInput.value='';});</script></body></html>
