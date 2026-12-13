@@ -78,7 +78,9 @@ nav a:hover{color:var(--azul)}nav a:hover:after{width:100%}
 #reloj-lluvia .contenido{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
 #reloj-lluvia #hora{font-size:clamp(28px,3.2vw,40px);font-weight:900;color:#e0ffff;font-family:monospace;text-shadow:0 0 18px rgba(126,239,255,.9);line-height:1}
 #reloj-lluvia #fecha{color:#b0e0e6;font-size:clamp(11px,1.05vw,13.5px);margin-top:6px;text-shadow:0 0 8px rgba(126,239,255,.6);line-height:1.25;font-weight:700}
+
 radio-player{display:block;width:100%;height:100%}
+
 .clima-container{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .clima-header{width:100%;display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;padding:0 6px}
 .clima-header h3{font-size:13px;color:#c6f8ff;font-weight:800;letter-spacing:.5px;text-shadow:0 0 10px rgba(0,230,255,.7)}
@@ -112,8 +114,12 @@ radio-player{display:block;width:100%;height:100%}
 .card h3{font-size:15px;margin-bottom:6px;color:#fff}
 .card p{font-size:12.5px;line-height:1.55;color:var(--sub)}
 
-.sug-card{background:linear-gradient(145deg,rgba(11,27,46,.95),rgba(8,36,58,.85));border:1px solid #19527a;border-radius:16px;padding:20px 16px;transition:.3s;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.sug-card:hover{border-color:var(--verde);transform:translateY(-4px);box-shadow:0 10px 25px #00ff8818}
+/* ===== CARRUSEL DE SUGERENCIAS ===== */
+.carousel-wrap{position:relative}
+.carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 8px;scrollbar-width:none}
+.carousel-track::-webkit-scrollbar{display:none}
+.sug-card{flex:0 0 calc(50% - 7px);scroll-snap-align:start;background:linear-gradient(145deg,rgba(11,27,46,.95),rgba(8,36,58,.85));border:1px solid #19527a;border-radius:16px;padding:20px 16px;transition:.3s;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:175px}
+.sug-card:hover{border-color:var(--verde);transform:translateY(-3px);box-shadow:0 10px 25px #00ff8818}
 .sug-badge{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;padding:4px 9px;border-radius:20px;background:#00ff881c;color:var(--verde);border:1px solid #00ff8844;display:inline-block;margin-bottom:6px}
 .sug-card h3{font-size:15px;color:#fff;margin-bottom:5px}
 .sug-card p{font-size:12px;color:var(--sub);line-height:1.55}
@@ -121,7 +127,7 @@ radio-player{display:block;width:100%;height:100%}
 .sug-link:hover{color:var(--verde)}
 
 .camp{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.camp-image{min-height:340px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(0deg,#061323aa,transparent 55%),url("https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85") center/cover;box-shadow:0 15px 35px #0005;position:relative;overflow:hidden}
+.camp-image{min-height:340px;height:100%;border-radius:18px;border:1px solid var(--border);background:linear-gradient(0deg,#061323aa,transparent 55%),url("https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85") center/cover;box-shadow:0 15px 35px #0005;position:relative;overflow:hidden}
 .camp-image:after{content:"NATURALEZA · TRANQUILIDAD · AIRE LIBRE";position:absolute;bottom:20px;left:20px;font-size:12px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000}
 .camp-copy h2{font-size:clamp(25px,4vw,37px);line-height:1.1;margin:10px 0 15px}
 .camp-copy p{color:var(--sub);font-size:13px;line-height:1.7}
@@ -152,7 +158,7 @@ radio-player{display:block;width:100%;height:100%}
 .wa-textarea{resize:vertical;min-height:85px;margin-bottom:14px}
 
 footer{border-top:1px solid var(--border);padding:26px 5% 120px;text-align:center;background:#040d18;color:var(--sub);font-size:12px;line-height:1.8}
-footer strong{color:#fff}
+footer strong{display:block;color:#fff;margin-top:4px}
 .footer-logo{display:flex;justify-content:center;margin-bottom:10px}
 
 .footer-legal{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;font-size:11.5px}
@@ -223,11 +229,17 @@ footer strong{color:#fff}
   .card-icon{flex:none;width:40px;height:40px;font-size:20px;border-radius:10px}
   .card h3{font-size:13.5px;margin-bottom:4px}
   .card p{font-size:11.5px;line-height:1.45}
-  .sug-card{padding:14px 12px;border-radius:13px;gap:8px}
+  .sug-card{flex:0 0 calc(50% - 5px);padding:14px 12px;border-radius:13px;gap:8px;min-height:158px}
   .sug-card h3{font-size:13.5px}
   .sug-card p{font-size:11.5px;line-height:1.45}
-  .camp{grid-template-columns:1fr;gap:25px}
-  .camp-image{min-height:240px;order:2}
+  .camp{grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+  .camp-image{min-height:220px;border-radius:14px}
+  .camp-image:after{bottom:10px;left:10px;font-size:9px;letter-spacing:.5px}
+  .camp-copy h2{font-size:18px;line-height:1.15;margin:6px 0 10px}
+  .camp-copy p{font-size:11.5px;line-height:1.5}
+  .checks{gap:8px;margin:12px 0 14px}
+  .checks li{font-size:11px;gap:6px;line-height:1.3}
+  .camp-copy .btn{padding:10px 12px;font-size:11px;width:100%}
   .callout{margin:0 4% 48px;padding:22px;flex-direction:column;align-items:flex-start}
   .callout .btn{width:100%}
   .contact-grid,.wa-form-row{grid-template-columns:1fr}
@@ -262,6 +274,7 @@ footer strong{color:#fff}
 <strong>🌞</strong> · San Gregorio de Polanco, Tacuarembó, Uruguay</div>
 </section>
 
+<!-- 2x2 SIN MÁRGENES NI BORDES: RELOJ + CLIMA | RADIO + SUGERENCIA -->
 <div class="widgets">
   <div class="widget-panel">
     <div class="widget-cell" id="reloj-lluvia">
@@ -303,41 +316,111 @@ footer strong{color:#fff}
 </div></section>
 
 <section class="section" id="sugerencias" style="padding-top:10px">
-<div class="heading reveal"><div class="kicker">✉️ Recomendaciones locales</div><h2>SUGERENCIAS EN SAN GREGORIO</h2><p>Ideas y datos útiles para aprovechar al máximo tu estadía o tu día en la península.</p></div>
-<div class="grid-2col">
-<article class="sug-card reveal">
-  <div>
-    <span class="sug-badge">🎨 Cultura</span>
-    <h3>Museo Abierto (MAAV)</h3>
-    <p>Recorré las calles y admirás decenas de murales y esculturas al aire libre únicos en Uruguay.</p>
+<div class="heading reveal"><div class="kicker">✉️ Recomendaciones locales</div><b>SUGERENCIAS </b><p>⏩️⏩️</p></div>
+
+<div class="carousel-wrap reveal" id="sugCarousel">
+  <div class="carousel-track" id="sugTrack">
+    <article class="sug-card">
+      <div>
+ <span class="sug-badge">📰 Prensa Local</span>
+        <h3>El Polanqueño</h3>
+        <p>Noticias, actualidad, avisos y vida social de San Gregorio de Polanco y la región.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20info%20sobre%20El%20Polanque%C3%B1o%20y%20novedades%20locales." target="_blank" rel="noopener">Consultar novedades →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">🎣 Pesca y Río</span>
+        <h3>Club de Pescadores</h3>
+        <p>Encuentros, torneos, pique y actividad náutica sobre el embalse de Rincón del Bonete.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20el%20Club%20de%20Pescadores%20y%20la%20pesca." target="_blank" rel="noopener">Consultar actividad →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">⚽ Pasión Local</span>
+        <h3>Clubes de Fútbol</h3>
+        <p>Seguí el fútbol local, divisiones, campeonatos y novedades de los clubes de San Gregorio.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20consultar%20por%20los%20clubes%20de%20f%C3%BAtbol%20de%20San%20Gregorio." target="_blank" rel="noopener">Ver info de clubes →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">🐟 Historia y Río</span>
+        <h3>Esturiones</h3>
+        <p>Tradición vinculada al Río Negro y a la historia productiva y pesquera de la zona.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20datos%20sobre%20esturiones%20y%20el%20R%C3%ADo%20Negro." target="_blank" rel="noopener">Consultar datos →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">🐎 Campo y Descanso</span>
+        <h3>Estancias</h3>
+        <p>Entornos rurales, monte nativo y tranquilos establecimientos en los alrededores de San Gregorio.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20consultar%20por%20estancias%20y%20zonas%20rurales%20cerca%20de%20San%20Gregorio." target="_blank" rel="noopener">Consultar zonas →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">⛴️ Cruce Fluvial</span>
+        <h3>Balsa</h3>
+        <p>Cruce sobre el Río Negro conectando San Gregorio de Polanco con la zona de La Paloma / Durazno.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20el%20cruce%20en%20balsa%20y%20horarios." target="_blank" rel="noopener">Consultar balsa →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">🚤 Agua y Paseo</span>
+        <h3>Bote</h3>
+        <p>Paseos en bote, salidas al agua y recorridos tranquilos por el embalse y el río.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20consultar%20por%20paseos%20o%20salidas%20en%20bote%20en%20San%20Gregorio." target="_blank" rel="noopener">Consultar bote →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">🌉 Conexión y Ruta</span>
+        <h3>Puente 🌉</h3>
+        <p>Accesos, rutas y conexiones viales para llegar y moverse en los alrededores de San Gregorio.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20accesos%2C%20rutas%20y%20puente%20cerca%20de%20San%20Gregorio." target="_blank" rel="noopener">Consultar rutas →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">🎨 Cultura</span>
+        <h3>Museo Abierto (MAAV)</h3>
+        <p>Recorré las calles y admirás decenas de murales y esculturas al aire libre únicos en Uruguay.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20info%20para%20recorrer%20San%20Gregorio." target="_blank" rel="noopener">Consultar guía →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">🏖️ Playa y Río</span>
+        <h3>Costanera y Arena Blanca</h3>
+        <p>Disfrutá de más de 20 km de playas tranquilas de agua dulce sobre el Río Negro.</p>
+      </div>
+      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20zonas%20de%20playa%20y%20pesca." target="_blank" rel="noopener">Consultar zonas →</a>
+    </article>
+
+    <article class="sug-card">
+      <div>
+        <span class="sug-badge">✉️ Tu Aporte</span>
+        <h3>Sumá tu Sugerencia</h3>
+        <p>¿Tenés un emprendimiento, oficio o dato para recomendar a la comunidad? Enviala acá.</p>
+      </div>
+      <button type="button" class="sug-link" id="btnAbrirSugerenciaCard">Escribir sugerencia →</button>
+    </article>
   </div>
-  <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20info%20para%20recorrer%20San%20Gregorio." target="_blank" rel="noopener">Consultar guía →</a>
-</article>
-<article class="sug-card reveal">
-  <div>
-<span class="sug-badge">🏖️ Playa y Río</span>
-    <h3>Costanera y Arena Blanca</h3>
-    <p>Disfrutá de más de 20 km de playas tranquilas de agua dulce sobre el Río Negro.</p>
-  </div>
-  <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20zonas%20de%20playa%20y%20pesca." target="_blank" rel="noopener">Consultar zonas →</a>
-</article>
-<article class="sug-card reveal">
-  <div>
-    <span class="sug-badge">🎣 Pesca y Descanso</span>
-    <h3>Jornadas de Pesca</h3>
-    <p>Excelentes puntos sobre el embalse de Rincón del Bonete para pescar con tranquilidad.</p>
-  </div>
-  <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20%C2%BFc%C3%B3mo%20est%C3%A1%20el%20pique%20en%20San%20Gregorio%3F" target="_blank" rel="noopener">Preguntar datos →</a>
-</article>
-<article class="sug-card reveal">
-  <div>
-    <span class="sug-badge">✉️ Tu Aporte</span>
-    <h3>Sumá tu Sugerencia</h3>
-    <p>¿Tenés un emprendimiento, oficio o dato para recomendar a la comunidad? Enviala acá.</p>
-  </div>
-  <button type="button" class="sug-link" id="btnAbrirSugerenciaCard">Escribir sugerencia →</button>
-</article>
-</div></section>
+</div>
+</section>
 
 <section class="section" id="acampada"><div class="camp">
 <div class="camp-image reveal"></div>
@@ -349,6 +432,7 @@ footer strong{color:#fff}
 <section class="callout reveal" id="nosotros"><div><h2>¡UNITE A NUESTRO GRUPO!</h2><p>Sumate a la comunidad y mantenete informado sobre San Gregorio de Polanco.</p></div><a class="btn" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20me%20interesa%20unirme%20al%20grupo." target="_blank" rel="noopener">💚 QUIERO UNIRME</a></section>
 
 <section class="contact-section" id="contacto"><div class="contact-inner">
+<div class="heading reveal"><div class="kicker">Estamos a tu disposición</div><h2>CONTACTO</h2>
 
 
 <div class="wa-form-box reveal">
@@ -377,9 +461,8 @@ footer strong{color:#fff}
   <div class="footer-logo">
     <a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span></a>
   
- <strong>SAN GREGORIO DE POLANCO · TACUAREMBÓ, URUGUAY</strong>
-<p>  Un espacio para estar comunicados ·</p>
-</div>
+  <strong>SAN GREGORIO DE POLANCO · TACUAREMBÓ, URUGUAY</strong>
+  <p>Un espacio para estar comunicados</p></div>
   <div class="footer-legal">
     <button type="button" data-legal="uso">Políticas de uso</button>
     <span>·</span>
@@ -398,7 +481,7 @@ footer strong{color:#fff}
     <button type="button" class="sg-chat-close" id="sgBotClose" aria-label="Cerrar chat">✕</button>
   </div>
   <div class="sg-chat-body" id="sgBotMsgs">
-    <div class="bot-b">¡Hola! 👋 Soy el Asistente Preguntame lo que nesesites o usa los botones</div>
+    <div class="bot-b">¡Hola! 👋 Soy el chat de <b>San Gregorio de Polanco, Tacuarembó, Uruguay</b> 🇺🇾. Preguntame por ubicación, playas, balsa, ómnibus, comida, acampada o el grupo de WhatsApp.</div>
   </div>
   <div class="sg-chat-chips">
     <button type="button" onclick="sgSendText('Ubicación')">📍 Ubicación</button>
@@ -431,7 +514,7 @@ footer strong{color:#fff}
 
 <div class="modal-sug" id="modalLegal">
   <div class="modal-sug-box">
-    <button type="button" class="modal-sug-close" id="cerrarModalLegal">X</button>
+    <button type="button" class="modal-sug-close" id="cerrarModalLegal">✕</button>
     <h3 id="legalTitulo"></h3>
     <div class="legal-text" id="legalContenido"></div>
   </div>
@@ -444,6 +527,34 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ===== CARRUSEL DE SUGERENCIAS ===== */
+(function(){
+  const track=document.getElementById('sugTrack');
+  const wrap=document.getElementById('sugCarousel');
+  if(!track||!wrap)return;
+
+  const cards=Array.from(track.children);
+  function getStep(){
+    const card=cards[0];
+    if(!card)return 300;
+    const gap=parseFloat(getComputedStyle(track).gap)||14;
+    return (card.offsetWidth+gap)*2;
+  }
+  function slideNext(){
+    const maxScroll=track.scrollWidth-track.clientWidth-4;
+    if(track.scrollLeft>=maxScroll){track.scrollTo({left:0,behavior:'smooth'});}
+    else{track.scrollBy({left:getStep(),behavior:'smooth'});}
+  }
+
+  let timer=setInterval(slideNext,5200);
+  function pause(){clearInterval(timer);}
+  function resume(){clearInterval(timer);timer=setInterval(slideNext,5200);}
+  wrap.addEventListener('mouseenter',pause);
+  wrap.addEventListener('mouseleave',resume);
+  wrap.addEventListener('touchstart',pause,{passive:true});
+  wrap.addEventListener('touchend',resume,{passive:true});
+})();
 
 const textoHero = "Unite a nuestra comunidad de WhatsApp y mantenete informado. Un espacio para compartir servicios, trabajos, información, novedades y mucho más.";
 const elTyped = document.getElementById('typedParagraph');
@@ -616,6 +727,27 @@ function responderSanGregorio(texto){
   if(t.includes("hola")||t.includes("buenas")||t.includes("buen día")||t.includes("buenas tardes")||t.includes("buenas noches")||t.includes("saludos")){
     return "¡Hola! 👋 Bienvenido/a al chat de <b>San Gregorio de Polanco</b>, Tacuarembó, Uruguay 🇺🇾. Preguntame por <b>ubicación, playas, museo, balsa, ómnibus, comida, acampada o el grupo de WhatsApp</b>.";
   }
+  if(t.includes("polanque")||t.includes("diario")||t.includes("periodico")||t.includes("periódico")||t.includes("noticia")){
+    return "<b>El Polanqueño</b> 📰 es referencia de noticias y vida local en San Gregorio de Polanco. Para compartir avisos o novedades con la comunidad escribile a Ramiro: "+wa+".";
+  }
+  if(t.includes("pescador")||t.includes("club de pescadores")||t.includes("torneo")){
+    return "El <b>Club de Pescadores</b> 🎣 y las costas del embalse de Rincón del Bonete son puntos clave para la pesca y jornadas al aire libre. Consultá datos y novedades con Ramiro: "+wa+".";
+  }
+  if(t.includes("futbol")||t.includes("fútbol")||t.includes("clubes")||t.includes("cancha")||t.includes("liga")){
+    return "Los <b>clubes de fútbol</b> ⚽ forman parte de la vida deportiva y social de San Gregorio de Polanco. Si querés consultar por partidos, actividades o novedades escribile a Ramiro: "+wa+".";
+  }
+  if(t.includes("esturi")||t.includes("caviar")){
+    return "Los <b>esturiones</b> 🐟 y el Río Negro forman parte de la historia y la identidad ribereña de la zona. Consultá más datos con Ramiro: "+wa+".";
+  }
+  if(t.includes("estanci")||t.includes("campo")||t.includes("rural")){
+    return "En los alrededores de San Gregorio hay <b>estancias y zonas rurales</b> 🐎 ideales para disfrutar del campo y la tranquilidad. Consultá información con Ramiro: "+wa+".";
+  }
+  if(t.includes("bote")||t.includes("lancha")||t.includes("paseo en agua")||t.includes("navegar")){
+    return "Sobre <b>bote y salidas al agua</b> 🚤 en el embalse y Río Negro podés consultar datos y disponibilidad directamente con Ramiro: "+wa+".";
+  }
+  if(t.includes("puente")||t.includes("ruta")||t.includes("camino")||t.includes("acceso")){
+    return "Sobre <b>puente 🌉, rutas y accesos</b> hacia San Gregorio de Polanco podés consultar detalles o novedades con Ramiro: "+wa+".";
+  }
   if(t.includes("ubic")||t.includes("donde")||t.includes("dónde")||t.includes("queda")||t.includes("tacuaremb")||t.includes("mapa")){
     return "<b>San Gregorio de Polanco</b> está al sur de <b>Tacuarembó, Uruguay</b> 🇺🇾, formando una península sobre el <b>Río Negro</b> (embalse de Rincón del Bonete), a unos 350 km de Montevideo por Rutas 5 y 43.";
   }
@@ -655,7 +787,7 @@ function responderSanGregorio(texto){
   if(t.includes("gracias")||t.includes("chau")||t.includes("adiós")||t.includes("adios")){
     return "¡De nada! 🙌 Gracias por escribir. Si necesitás algo más, acá estamos. 🇺🇾";
   }
-  return "Sobre <b>San Gregorio de Polanco (Tacuarembó, Uruguay)</b> 🇺🇾 puedo contarte de <b>ubicación, playas, MAAV, balsa, ómnibus, comida, acampada o grupo de WhatsApp</b>. Para consultas directas con Ramiro escribí al "+wa+".";
+  return "Sobre <b>San Gregorio de Polanco (Tacuarembó, Uruguay)</b> 🇺🇾 puedo contarte de <b>ubicación, playas, MAAV, El Polanqueño, Club de Pescadores, clubes de fútbol, esturiones, estancias, balsa, bote, puente 🌉, ómnibus, comida, acampada o grupo de WhatsApp</b>. Para consultas directas con Ramiro escribí al "+wa+".";
 }
 
 function sgSendText(texto){
