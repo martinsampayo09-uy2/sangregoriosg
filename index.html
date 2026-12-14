@@ -157,6 +157,26 @@ radio-player{display:block;width:100%;height:100%}
 .heading h2{font-size:clamp(22px,4vw,34px);margin:8px 0;color:#fff;letter-spacing:.5px}
 .heading p{font-size:13px;color:var(--sub);line-height:1.6}
 
+/* ===== VIDEO DESTACADO APARTE ===== */
+.video-box{
+  max-width:860px;
+  margin:0 auto;
+  background:rgba(11,27,46,.92);
+  border:1px solid var(--azul);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 28px rgba(8,189,245,.16);
+  overflow:hidden;
+}
+.video-box video{
+  display:block;
+  width:100%;
+  max-height:500px;
+  border-radius:12px;
+  background:#040c18;
+  object-fit:contain;
+}
+
 .grid-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{background:rgba(11,27,46,.88);backdrop-filter:blur(9px);border:1px solid var(--border);border-radius:16px;padding:22px 18px;transition:.3s;box-shadow:0 7px 22px #0003;display:flex;align-items:flex-start;gap:14px}
 .card:hover{transform:translateY(-5px);border-color:var(--azul);box-shadow:0 14px 30px #08bdf522}
@@ -226,9 +246,6 @@ radio-player{display:block;width:100%;height:100%}
   border:1px solid rgba(8,189,245,.55);
   box-shadow:0 22px 48px rgba(0,0,0,.62),inset 0 0 0 1px rgba(8,189,245,.16),0 0 46px rgba(8,189,245,.1),
              0 3px 0 rgba(231,218,190,.5),0 5px 0 rgba(8,26,44,.95),0 8px 22px rgba(0,0,0,.55)}
-.book:after{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:15px;height:40px;z-index:5;
-  background:linear-gradient(180deg,#0fc4ff,#087fae);border-radius:2px 2px 0 0;pointer-events:none;
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);box-shadow:0 5px 12px rgba(0,0,0,.45)}
 .book-inner{position:relative;border-radius:10px;overflow:hidden;background:#0a1d31}
 .book-spread{display:none;position:relative;perspective:1600px}
 .book-spread.active{display:block;animation:bookOpen .6s cubic-bezier(.2,.7,.3,1) both}
@@ -254,9 +271,10 @@ to{opacity:1;transform:none;filter:brightness(1)}}
 .book-dot.active{background:var(--azul);transform:scale(1.25);box-shadow:0 0 10px rgba(8,189,245,.8)}
 
 @media(max-width:680px){
+  .video-box{padding:10px;border-radius:14px}
+  .video-box video{max-height:280px;border-radius:10px}
   .banner-final{max-width:100%;margin:22px auto 44px;padding:0 10px}
   .book{padding:9px;border-radius:13px}
-  .book:after{height:32px;width:13px}
   .book-page-img{padding:14px;min-height:200px}
   .book-page-img img{max-height:65vh;border-width:5px}
   .book-arrow{width:30px;height:30px;font-size:17px}
@@ -376,6 +394,7 @@ footer strong{display:block;color:#fff;margin-top:8px}
 <button class="menu" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
 <nav id="nav">
   <a href="#inicio">Inicio</a>
+  <a href="#video">Video</a>
   <a href="#servicios">Servicios</a>
   <a href="#sugerencias">Sugerencias</a>
   <a href="#alojamientos">Alojamientos</a>
@@ -424,6 +443,17 @@ footer strong{display:block;color:#fff;margin-top:8px}
   </div>
 </div>
 
+<section class="section" id="video" style="padding-bottom:12px">
+  <div class="heading reveal">
+    <div class="kicker">🎬 Presentación</div>
+    <h2>SAN GREGORIO EN VIDEO</h2>
+    <p>Mirá el video destacado de San Gregorio de Polanco.</p>
+  </div>
+  <div class="video-box reveal">
+    <video src="https://cdn.mp4tourl.com/video/free/8fcdc3f0-b3af-4e20-87f0-0c5730b5dfbc.mp4" controls playsinline preload="metadata" poster="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg"></video>
+  </div>
+</section>
+
 <section class="section" id="servicios">
 <div class="heading reveal"><div class="kicker">Conectados con la comunidad</div><h2>SERVICIOS E INFORMACIÓN</h2><p>Todo lo que necesitás, en un espacio para vecinos, visitantes y amigos de San Gregorio.</p></div>
 <div class="grid-2col">
@@ -440,93 +470,62 @@ footer strong{display:block;color:#fff;margin-top:8px}
   <div class="carousel-track" id="sugTrack">
     <article class="sug-card">
       <div>
-        <span class="sug-badge">📰 Prensa Local</span>
+<span class="sug-badge">📰 Prensa Local</span>
         <h3>El Polanqueño</h3>
-        <p>Noticias, actualidad, avisos y vida social de San Gregorio de Polanco y la región.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20info%20sobre%20El%20Polanque%C3%B1o%20y%20novedades%20locales." target="_blank" rel="noopener">Consultar novedades →</a>
-    </article>
-
-    <article class="sug-card">
+        <p>Noticias, actualidad, avisos y vida social de San Gregorio de Polanco y la región.</p>  </div>  </article>
+ <article class="sug-card">
       <div>
-        <span class="sug-badge">🎣 Pesca y Río</span>
+<span class="sug-badge">🎣 Pesca y Río</span>
         <h3>Club de Pescadores</h3>
-        <p>Encuentros, torneos, pique y actividad náutica sobre el embalse de Rincón del Bonete.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20el%20Club%20de%20Pescadores%20y%20la%20pesca." target="_blank" rel="noopener">Consultar actividad →</a>
-    </article>
+        <p>Encuentros, torneos, pique y actividad náutica sobre el embalse de Rincón del Bonete.</p></div> </article>
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">⚽ Pasión Local</span>
+<span class="sug-badge">⚽ Pasión Local</span>
         <h3>Clubes de Fútbol</h3>
-        <p>Seguí el fútbol local, divisiones, campeonatos y novedades de los clubes de San Gregorio.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20consultar%20por%20los%20clubes%20de%20f%C3%BAtbol%20de%20San%20Gregorio." target="_blank" rel="noopener">Ver info de clubes →</a>
-    </article>
+        <p>Seguí el fútbol local, divisiones, campeonatos y novedades de los clubes de San Gregorio.</p>   </div> </article>
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">🐟 Historia y Río</span>
+<span class="sug-badge">🐟 Historia y Río</span>
         <h3>Esturiones</h3>
-        <p>Tradición vinculada al Río Negro y a la historia productiva y pesquera de la zona.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20datos%20sobre%20esturiones%20y%20el%20R%C3%ADo%20Negro." target="_blank" rel="noopener">Consultar datos →</a>
-    </article>
+        <p>Tradición vinculada al Río Negro y a la historia productiva y pesquera de la zona.</p>  </div>  </article>
 
     <article class="sug-card">
-      <div>
-        <span class="sug-badge">🐎 Campo Descanso</span>
+ <div>
+<span class="sug-badge">🐎 Campo Descanso</span>
         <h3>Estancias</h3>
-        <p>Entornos rurales, monte nativo y tranquilos establecimientos en los alrededores de San Gregorio.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20consultar%20por%20estancias%20y%20zonas%20rurales%20cerca%20de%20San%20Gregorio." target="_blank" rel="noopener">Consultar zonas →</a>
-    </article>
+        <p>Entornos rurales, monte nativo y tranquilos establecimientos en los alrededores de San Gregorio.</p> </div> </article>
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">⛴️ Cruce Fluvial</span>
+<span class="sug-badge">⛴️ Cruce Fluvial</span>
         <h3>Balsa</h3>
-        <p>Cruce sobre el Río Negro conectando San Gregorio de Polanco con la zona de La Paloma / Durazno.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20el%20cruce%20en%20balsa%20y%20horarios." target="_blank" rel="noopener">Consultar balsa →</a>
-    </article>
+        <p>Cruce sobre el Río Negro conectando San Gregorio de Polanco con la zona de La Paloma / Durazno.</p> </div> </article>
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">🚤 Agua y Paseo</span>
+<span class="sug-badge">🚤 Agua y Paseo</span>
         <h3>Bote</h3>
-        <p>Paseos en bote, salidas al agua y recorridos tranquilos por el embalse y el río.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20consultar%20por%20paseos%20o%20salidas%20en%20bote%20en%20San%20Gregorio." target="_blank" rel="noopener">Consultar bote →</a>
-    </article>
+        <p>Paseos en bote, salidas al agua y recorridos tranquilos por el embalse y el río.</p> </div>  </article>
 
     <article class="sug-card">
       <div>
-        <span class="sug-badge">🌉 Conexión y Ruta</span>
+<span class="sug-badge">🌉 Conexión y Ruta</span>
         <h3>Puente 🌉</h3>
-        <p>Accesos, rutas y conexiones viales para llegar y moverse en los alrededores de San Gregorio.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20accesos%2C%20rutas%20y%20puente%20cerca%20de%20San%20Gregorio." target="_blank" rel="noopener">Consultar rutas →</a>
-    </article>
+        <p>Accesos, rutas y conexiones viales para llegar y moverse en los alrededores de San Gregorio.</p></div> </article>
 
     <article class="sug-card">
       <div>
    <span class="sug-badge">🎨 Cultura</span>
         <h3>Museo Abierto (MAAV)</h3>
-        <p>Recorré las calles y admirás decenas de murales y esculturas al aire libre únicos en Uruguay.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quiero%20info%20para%20recorrer%20San%20Gregorio." target="_blank" rel="noopener">Consultar guía →</a>
-    </article>
+        <p>Recorré las calles y admirás decenas de murales y esculturas al aire libre únicos en Uruguay.</p> </div>   </article>
 
     <article class="sug-card">
       <div>
-  <span class="sug-badge">🏖️ Playa y Río</span>
+<span class="sug-badge">🏖️ Playa y Río</span>
         <h3>Costanera y Arena Blanca</h3>
-        <p>Disfrutá de más de 20 km de playas tranquilas de agua dulce sobre el Río Negro.</p>
-      </div>
-      <a class="sug-link" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20consulto%20por%20zonas%20de%20playa%20y%20pesca." target="_blank" rel="noopener">Consultar zonas →</a>
-    </article>
+        <p>Disfrutá de más de 20 km de playas tranquilas de agua dulce sobre el Río Negro.</p> </div> </article>
 
     <article class="sug-card">
       <div>
@@ -547,7 +546,7 @@ footer strong{display:block;color:#fff;margin-top:8px}
     <p>⏪️⏩️</p>
   </div>
   <div class="carousel-wrap reveal" id="alojCarousel">
-    <div class="aloj-track" id="alojTrack"></div>
+ <div class="aloj-track" id="alojTrack"></div>
   </div>
 </section>
 
@@ -595,9 +594,7 @@ footer strong{display:block;color:#fff;margin-top:8px}
 
       <div class="book-spread">
         <div class="book-page-img">
-          <img src="https://i.ibb.co/C3HV8Zrq/Screenshot-20261212-233422-Instagram.jpg" alt="San Gregorio de Polanco" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85';">
-        </div>
-      </div>
+          <img src="https://i.ibb.co/C3HV8Zrq/Screenshot-20261212-233422-Instagram.jpg" alt="San Gregorio de Polanco" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85';">   </div>  </div>
 
     </div>
     <button type="button" class="book-arrow prev" id="bookPrev" aria-label="Imagen anterior">‹</button>
@@ -760,10 +757,7 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
       clearTimeout(nextTimer);
       box.classList.remove('show');
       idx=(idx+1)%promos.length;
-      scheduleNext(1400);
-    });
-  }
-
+      scheduleNext(1400);    });  }
   scheduleNext(800);
 })();
 
@@ -818,7 +812,7 @@ else{track.scrollBy({left:getStep(),behavior:'smooth'});}  }
     return `
       <article class="aloj-card">
         <div class="aloj-thumb">
-          <img src="${item.foto}" alt="${item.nombre}" loading="lazy">
+<img src="${item.foto}" alt="${item.nombre}" loading="lazy">
         </div>
         <div class="aloj-body">
           <span class="aloj-tipo">${item.etiqueta}</span>
@@ -827,10 +821,7 @@ else{track.scrollBy({left:getStep(),behavior:'smooth'});}  }
             <span class="aloj-rating">${item.rating} ${item.resenas}</span>
             ${item.precio?`<span class="aloj-precio">${item.precio}</span>`:""}
           </div>
-          <a class="aloj-wa" href="https://wa.me/59894437594?text=${msg}" target="_blank" rel="noopener">
-            Consultar por WhatsApp →
-          </a>
-        </div>
+       </div>
       </article>
     `;
   }).join("");
@@ -877,8 +868,7 @@ else{track.scrollBy({left:getStep(),behavior:'smooth'});}  }
     current=(i+spreads.length)%spreads.length;
     spreads.forEach((s,k)=>s.classList.toggle("active",k===current));
     dots.forEach((d,k)=>d.classList.toggle("active",k===current));
-    if(counter)counter.textContent="Imagen "+(current+1)+" / "+spreads.length;
-  }
+    if(counter)counter.textContent="Imagen "+(current+1)+" / "+spreads.length;  }
 
   let timer=setInterval(()=>show(current+1),6000);
   function resetTimer(){clearInterval(timer);timer=setInterval(()=>show(current+1),6000);}
@@ -890,7 +880,7 @@ else{track.scrollBy({left:getStep(),behavior:'smooth'});}  }
   wrap.addEventListener("touchstart",()=>clearInterval(timer),{passive:true});
   wrap.addEventListener("touchend",resetTimer,{passive:true});
 
-  let sx=null;
+ let sx=null;
   wrap.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
   wrap.addEventListener("touchend",e=>{
     if(sx===null)return;
@@ -994,7 +984,7 @@ document.getElementById("formModalSug").addEventListener("submit",function(e){
   const n=document.getElementById("sugNombre").value.trim();
   const t=document.getElementById("sugTexto").value.trim();
   const msg=`Hola Ramiro, soy *${n}*.\n*Sugerencia para San Gregorio:* ${t}`;
-  window.open(`https://wa.me/59894437594?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  window.open(`https://wa.me/59899295848?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   modalSug.classList.remove("open");this.reset();
 });
 
