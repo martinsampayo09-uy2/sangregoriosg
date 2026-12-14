@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--azul:#08bdf5;--azul2:#087fae;--verde:#00ff88;--fondo:#061323;--card:#0b1b2e;--texto:#fff;--sub:#b5c7d9;--border:#164365}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+:root{--azul:#08bdf5;--azul2:#087fae;--verde:#00ff88;--fondo:#061323;--card:#0b1b2e;--texto:#fff;--sub:#b5c7d9;--border:#164365;--aviso-h:32px;--header-h:74px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--aviso-h) + var(--header-h) + 12px)}
 body{font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;background:var(--fondo);color:var(--texto);overflow-x:hidden;min-height:100vh}
 a{color:inherit;text-decoration:none}
 button,input,textarea,select{font-family:inherit}
@@ -31,6 +31,25 @@ button,input,textarea,select{font-family:inherit}
 @keyframes pulseBot{70%{box-shadow:0 0 0 14px #08bdf500}}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 
+.aviso-superior{
+  position:sticky;
+  top:0;
+  z-index:110;
+  background:linear-gradient(90deg,#241804,#3a2606,#241804);
+  border-bottom:1px solid #f59e0b88;
+  color:#fde68a;
+  text-align:center;
+  padding:8px 14px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.3px;
+  line-height:1.35;
+}
+.aviso-superior strong{
+  color:#fbbf24;
+  font-weight:900;
+}
+
 .sg-side-promo{position:fixed;left:18px;bottom:20px;z-index:95;width:min(300px,calc(100vw - 28px));background:linear-gradient(145deg,#0b1b2ef5,#07273ef2);backdrop-filter:blur(12px);border:1px solid #08bdf5;border-left:4px solid var(--verde);border-radius:14px;padding:12px 34px 12px 14px;box-shadow:0 12px 30px #0009;transform:translateX(calc(-100% - 36px));opacity:0;pointer-events:none;transition:.45s}
 .sg-side-promo.show{transform:translateX(0);opacity:1;pointer-events:auto}
 .sg-side-tag{display:block;font-size:10px;font-weight:900;color:var(--verde);margin-bottom:3px}
@@ -38,7 +57,7 @@ button,input,textarea,select{font-family:inherit}
 .sg-side-desc{font-size:11.5px;color:#cce7f7;line-height:1.42}
 .sg-side-close{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;border:1px solid #ffffff33;background:#061323;color:#fff;cursor:pointer}
 
-header{height:74px;background:#06101ee8;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:100;gap:15px}
+header{height:var(--header-h);background:#06101ee8;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:var(--aviso-h);z-index:100;gap:15px}
 header:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--azul),transparent);background-size:200% 100%;animation:line 4s linear infinite}
 .logo{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:900;letter-spacing:1px}
 .logo-icon{width:45px;height:45px;border:2px solid var(--azul);border-radius:13px;display:grid;place-items:center;background:#061b2c;box-shadow:0 0 15px #08bdf566;overflow:hidden}
@@ -216,11 +235,13 @@ footer strong{display:block;color:#fff;margin-top:8px}
 
 @media(max-width:920px){nav{gap:11px}nav a{font-size:10px}}
 @media(max-width:680px){
+:root{--header-h:65px}
+.aviso-superior{font-size:11px;padding:7px 10px}
 .sg-side-promo{left:10px;bottom:14px;width:min(255px,calc(100vw - 145px));padding:10px 28px 10px 11px}
-header{height:65px;padding:0 4%}
+header{height:var(--header-h);padding:0 4%}
 .logo{font-size:14px}.logo-icon{width:40px;height:40px}
 .menu{display:block}
-nav{display:none;position:absolute;top:65px;right:0;width:245px;padding:22px;background:#0b1b2efc;border:1px solid var(--border);border-radius:0 0 0 15px;flex-direction:column;align-items:flex-start;gap:19px;box-shadow:0 15px 30px #0008}
+nav{display:none;position:absolute;top:var(--header-h);right:0;width:245px;padding:22px;background:#0b1b2efc;border:1px solid var(--border);border-radius:0 0 0 15px;flex-direction:column;align-items:flex-start;gap:19px;box-shadow:0 15px 30px #0008}
 nav.open{display:flex}nav a{font-size:13px}
 .hero{min-height:360px;padding:48px 5%}.hero h1{font-size:38px}
 .section{padding:48px 4%}
@@ -258,6 +279,10 @@ nav.open{display:flex}nav a{font-size:13px}
 <body>
 <div class="bg-fx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 
+<div class="aviso-superior" id="avisoSuperior" role="status">
+  <span>🚧 <strong>WEB EN ACTUALIZACIÓN</strong> — Algunos puntos del mapa no son exactos aún.</span>
+</div>
+
 <aside class="sg-side-promo" id="sgSidePromo" role="status">
 <button type="button" class="sg-side-close" id="sgSideClose">X</button>
 <span class="sg-side-tag" id="sgSideTag">🇺🇾 TACUAREMBÓ · URUGUAY</span>
@@ -265,7 +290,7 @@ nav.open{display:flex}nav a{font-size:13px}
 <div class="sg-side-desc" id="sgSideDesc">La península dorada sobre el Río Negro te espera con playas, arte y calma.</div>
 </aside>
 
-<header>
+<header id="siteHeader">
 <a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span><span>SAN GREGORIO <b>DE POLANCO</b></span></a>
 <button class="menu" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
 <nav id="nav">
@@ -408,6 +433,19 @@ nav.open{display:flex}nav a{font-size:13px}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+(function(){
+const aviso=document.getElementById('avisoSuperior'),hdr=document.getElementById('siteHeader');
+function syncTopOffsets(){
+  const ah=aviso?aviso.offsetHeight:32;
+  const hh=hdr?hdr.offsetHeight:74;
+  document.documentElement.style.setProperty('--aviso-h',ah+'px');
+  document.documentElement.style.setProperty('--header-h',hh+'px');
+}
+syncTopOffsets();
+window.addEventListener('resize',syncTopOffsets);
+if(window.ResizeObserver&&aviso){new ResizeObserver(syncTopOffsets).observe(aviso)}
+})();
+
 const menu=document.getElementById('menuToggle'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',open?'true':'false')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
@@ -725,14 +763,10 @@ if(t.includes("playa")||t.includes("museo")||t.includes("maav")||t.includes("pes
 if(t.includes("balsa")||t.includes("rio negro")||t.includes("río negro"))return"La <b>balsa</b> ⛴️ conecta San Gregorio de Polanco con la zona de La Paloma / Durazno por Ruta 43.";
 if(t.includes("comida")||t.includes("delivery")||t.includes("deliverys"))return"Consultá por deliverys y locales de comida con Ramiro al "+wa+".";
 if(t.includes("acampar")||t.includes("grupo")||t.includes("whatsapp")||t.includes("ramiro"))return"Para el <b>grupo de WhatsApp</b> 💬 o consultar por <b>acampada</b> 🏕️, escribile a <b>Ramiro Furtado</b> al "+wa+".";
-return"Puedo ayudarte con información sobre <b>alojamientos, ubicación, playas, MAAV, balsa, comida, acampada o grupo de WhatsApp</b>. Escribí al "+wa+".";
-}
+return"Puedo ayudarte con información sobre <b>alojamientos, ubicación, playas, MAAV, balsa, comida, acampada o grupo de WhatsApp</b>. Escribí al "+wa+"."; }
 function sgSendText(texto){
 const limpio=texto.trim();if(!limpio)return;
 const box=document.getElementById("sgBotMsgs"),u=document.createElement("div");u.className="user-b";u.textContent=limpio;box.appendChild(u);box.scrollTop=box.scrollHeight;
 setTimeout(()=>{const b=document.createElement("div");b.className="bot-b";b.innerHTML=responderSanGregorio(limpio);box.appendChild(b);box.scrollTop=box.scrollHeight},250);
 }
-document.getElementById("sgChatForm").addEventListener("submit",function(e){e.preventDefault();sgSendText(sgInput.value);sgInput.value=""});
-</script>
-</body>
-</html>
+document.getElementById("sgChatForm").addEventListener("submit",function(e){e.preventDefault();sgSendText(sgInput.value);sgInput.value=""});</script></body></html>
