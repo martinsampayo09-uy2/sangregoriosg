@@ -196,12 +196,72 @@ radio-player{display:block;width:100%;height:100%}
 .wa-input:focus,.wa-select:focus,.wa-textarea:focus{border-color:var(--azul)}
 .wa-textarea{resize:vertical;min-height:85px;margin-bottom:14px}
 
-footer{border-top:1px solid var(--border);padding:26px 5% 120px;text-align:center;background:#040d18;color:var(--sub);font-size:12px;line-height:1.8}
-footer strong{display:block;color:#fff;margin-top:8px}
-.footer-logo{display:flex;justify-content:center;margin-bottom:10px}
-.footer-legal{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;font-size:11.5px}
-.footer-legal button{background:none;border:0;color:#8fb4cf;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:underline}
-.footer-legal span{color:#3a5a75}
+footer{
+  border-top:1px solid var(--border);
+  padding:32px 5% 120px;
+  text-align:center;
+  background:linear-gradient(180deg,#061323,#040d18);
+  color:var(--sub);
+  font-size:12px;
+  line-height:1.8;
+}
+.footer-logo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.footer-ubicacion{
+  display:inline-block;
+  color:#ffffff;
+  background:#0b1b2e;
+  border:1px solid #08bdf566;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:900;
+  letter-spacing:.8px;
+  box-shadow:0 0 18px #08bdf522;
+}
+.footer-lema{
+  margin-top:8px;
+  font-size:clamp(15px,2.2vw,18px);
+  color:var(--verde);
+  text-shadow:0 0 14px #00ff8833;
+}
+.footer-legal{
+  margin-top:16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  font-size:12px;
+}
+.footer-legal button{
+  background:#0b1b2e;
+  border:1px solid #164365;
+  color:#e3f3ff;
+  font-size:12px;
+  font-weight:800;
+  padding:6px 13px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.25s;
+}
+.footer-legal button:hover{
+  border-color:var(--azul);
+  color:var(--azul);
+  transform:translateY(-2px);
+}
+.footer-legal span{
+  color:var(--azul);
+  font-weight:900;
+}
+
+
 
 .sg-bot-btn{position:fixed;right:18px;bottom:72px;z-index:99;background:var(--azul);color:#001321;border:2px solid #fff;border-radius:50px;padding:12px 18px;font-size:12px;font-weight:900;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px #08bdf5a6;animation:pulseBot 2.2s infinite;cursor:pointer}
 .sg-chat-win{display:none;position:fixed;right:18px;bottom:136px;z-index:100;width:365px;max-width:calc(100vw - 32px);height:445px;background:#0b1b2ef7;backdrop-filter:blur(12px);border:1px solid var(--azul);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #000b;flex-direction:column}
@@ -402,16 +462,15 @@ nav.open{display:flex}nav a{font-size:13px}
 </select></div>
 <textarea class="wa-textarea" id="waMensaje" placeholder="Escribí acá tu consulta para Ramiro..." required></textarea>
 <button type="submit" class="btn wa-btn">📲 ENVIAR CONSULTA POR WHATSAPP</button>
-</form></div></div></section>
-</main>
-
+</form></div></div></section></main>
 <footer>
-<div class="footer-logo"><a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span></a></div>
-<strong>SAN GREGORIO DE POLANCO · TACUAREMBÓ, Uy</strong>
-<h3><b>Un espacio para estar comunicados</b></h3>
-<div class="footer-legal"><button type="button" data-legal="uso">Políticas de uso</button><span>O</span><button type="button" data-legal="privacidad">Privacidad legal</button></div>
-</footer>
-
+   <strong class="footer-ubicacion">SAN GREGORIO DE POLANCO · TACUAREMBÓ, Uy</strong>
+  </div>
+  <h3 class="footer-lema"><b>Un espacio para estar comunicados</b></h3>
+  <div class="footer-legal">
+    <button type="button" data-legal="uso"><b>Políticas de uso</b></button>
+    <span>O</span>
+    <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button>  </div></footer>
 <button class="sg-bot-btn" id="sgBotToggle" aria-label="Abrir chat de San Gregorio">💬 Chat</button>
 <div class="sg-chat-win" id="sgChatWin" role="dialog" aria-label="Chat de San Gregorio de Polanco">
 <div class="sg-chat-head"><div><strong>🌊 San Gregorio Chat</strong></div><button type="button" class="sg-chat-close" id="sgBotClose">X</button></div>
