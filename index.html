@@ -261,8 +261,6 @@ footer{
   font-weight:900;
 }
 
-
-
 .sg-bot-btn{position:fixed;right:18px;bottom:72px;z-index:99;background:var(--azul);color:#001321;border:2px solid #fff;border-radius:50px;padding:12px 18px;font-size:12px;font-weight:900;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px #08bdf5a6;animation:pulseBot 2.2s infinite;cursor:pointer}
 .sg-chat-win{display:none;position:fixed;right:18px;bottom:136px;z-index:100;width:365px;max-width:calc(100vw - 32px);height:445px;background:#0b1b2ef7;backdrop-filter:blur(12px);border:1px solid var(--azul);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #000b;flex-direction:column}
 .sg-chat-win.open{display:flex;animation:msgIn .25s}
@@ -282,7 +280,7 @@ footer{
 
 .modal-sug{display:none;position:fixed;inset:0;z-index:200;background:#020a18d1;backdrop-filter:blur(6px);padding:20px;align-items:center;justify-content:center}
 .modal-sug.open{display:flex}
-.modal-sug-box{background:#0b1b2e;border:1px solid var(--azul);border-radius:18px;max-width:440px;width:100%;padding:24px;position:relative;box-shadow:0 20px 50px #0009;max-height:90vh;overflow-y:auto}
+.modal-sug-box{background:#0b1b2e;border:1px solid var(--azul);border-radius:18px;max-width:460px;width:100%;padding:24px;position:relative;box-shadow:0 20px 50px #0009;max-height:90vh;overflow-y:auto}
 .modal-sug-box h3{font-size:18px;margin-bottom:6px}
 .modal-sug-box p{font-size:12.5px;color:var(--sub);margin-bottom:14px}
 .modal-sug-close{position:absolute;top:14px;right:14px;background:#061323;border:1px solid var(--border);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer}
@@ -463,14 +461,21 @@ nav.open{display:flex}nav a{font-size:13px}
 <textarea class="wa-textarea" id="waMensaje" placeholder="Escribí acá tu consulta para Ramiro..." required></textarea>
 <button type="submit" class="btn wa-btn">📲 ENVIAR CONSULTA POR WHATSAPP</button>
 </form></div></div></section></main>
+
 <footer>
-   <strong class="footer-ubicacion">SAN GREGORIO DE POLANCO · TACUAREMBÓ, Uy</strong>
+  <div class="footer-logo">
+    <strong class="footer-ubicacion">SAN GREGORIO DE POLANCO · TACUAREMBÓ, Uy</strong>
   </div>
   <h3 class="footer-lema"><b>Un espacio para estar comunicados</b></h3>
   <div class="footer-legal">
     <button type="button" data-legal="uso"><b>Políticas de uso</b></button>
-    <span>O</span>
-    <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button>  </div></footer>
+    <span>·</span>
+    <button type="button" data-legal="terminos"><b>Términos y condiciones</b></button>
+    <span>·</span>
+    <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button>
+  </div>
+</footer>
+
 <button class="sg-bot-btn" id="sgBotToggle" aria-label="Abrir chat de San Gregorio">💬 Chat</button>
 <div class="sg-chat-win" id="sgChatWin" role="dialog" aria-label="Chat de San Gregorio de Polanco">
 <div class="sg-chat-head"><div><strong>🌊 San Gregorio Chat</strong></div><button type="button" class="sg-chat-close" id="sgBotClose">X</button></div>
@@ -800,8 +805,9 @@ window.open(`https://wa.me/59894437594?text=${encodeURIComponent(texto)}`,"_blan
 
 const modalLegal=document.getElementById("modalLegal"),legalTitulo=document.getElementById("legalTitulo"),legalContenido=document.getElementById("legalContenido");
 const textosLegales={
-uso:{titulo:"📘 Políticas de uso",html:`<p>Bienvenido/a al sitio informativo de <strong>San Gregorio de Polanco</strong> (Tacuarembó, Uruguay 🇺🇾), gestionado por Ramiro Furtado.</p><h4>1. Objeto del sitio</h4><p>Este sitio tiene como finalidad difundir información de interés comunitario sobre San Gregorio de Polanco: alojamientos, servicios, trabajos, deliverys, novedades, clima, radio, sugerencias y datos turísticos.</p><h4>2. Uso permitido</h4><p>El contenido puede ser consultado libremente por vecinos, visitantes y amigos del pueblo.</p><h4>3. Exactitud de la información</h4><p>La información publicada es de carácter orientativo y puede cambiar sin previo aviso.</p><p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`},
-privacidad:{titulo:"🔒 Privacidad legal",html:`<p>En <strong>San Gregorio de Polanco</strong> protegemos tus datos personales conforme a la <strong>Ley N.º 18.331</strong> de Uruguay.</p><h4>1. Datos que recopilamos</h4><p>Solo los datos enviados voluntariamente en los formularios para responder consultas o sugerencias.</p><h4>2. Responsable</h4><p><strong>Ramiro Furtado</strong> — San Gregorio de Polanco, Tacuarembó, Uruguay 🇺🇾.</p><p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`}
+uso:{titulo:"📘 Políticas de uso",html:`<p>Bienvenido/a al sitio informativo de <strong>San Gregorio de Polanco</strong> (Tacuarembó, Uruguay 🇺🇾), gestionado por Martin Fierro.</p><h4>1. Objeto del sitio</h4><p>Este sitio tiene como finalidad difundir información de interés comunitario sobre San Gregorio de Polanco: alojamientos, servicios, trabajos, deliverys, novedades, clima, radio, sugerencias y datos turísticos.</p><h4>2. Uso permitido</h4><p>El contenido puede ser consultado libremente por vecinos, visitantes y amigos del pueblo.</p><h4>3. Exactitud de la información</h4><p>La información publicada es de carácter orientativo y puede cambiar sin previo aviso.</p><p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`},
+terminos:{titulo:"📄 Términos y condiciones",html:`<p>Al acceder y utilizar este sitio informativo de <strong>San Gregorio de Polanco</strong> (Tacuarembó, Uruguay 🇺🇾), aceptás los presentes términos y condiciones.</p><h4>1. Carácter informativo y comunitario</h4><p>La información sobre alojamientos, servicios, trabajos, deliverys, acampada, clima, radio, sugerencias y puntos en el mapa se publica con fines orientativos y comunitarios. La disponibilidad, horarios, tarifas o condiciones de terceros pueden variar sin previo aviso.</p><h4>2. Mapa y enlaces externos</h4><p>Algunos puntos del mapa turístico pueden encontrarse en actualización o aproximación; podés abrirlos en Google Maps para mayor referencia. Los enlaces a WhatsApp y servicios externos operan bajo las condiciones de sus respectivas plataformas.</p><h4>3. Conducta y aportes</h4><p>Las consultas y sugerencias enviadas a través de los formularios o del chat deben ser respetuosas y veraces, evitando contenidos ofensivos, engañosos o ilegales.</p><h4>4. Modificaciones</h4><p>Estos términos y condiciones pueden actualizarse en cualquier momento a medida que evolucione el sitio.</p><p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`},
+privacidad:{titulo:"🔒 Privacidad legal",html:`<p>En <strong>San Gregorio de Polanco</strong> protegemos tus datos personales conforme a la <strong>Ley N.º 18.331</strong> de Uruguay.</p><h4>1. Datos que recopilamos Responsable de los daros Ramiro Furtado</h4><p>Solo los datos enviados voluntariamente en los formularios para responder consultas o sugerencias.</p><h4>2. Responsable del sitio web</h4><p><strong>Martin Fierro</strong> — San Gregorio de Polanco, Tacuarembó, Uruguay 🇺🇾.</p><p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`}
 };
 document.querySelectorAll("[data-legal]").forEach(btn=>btn.addEventListener("click",()=>{
 const data=textosLegales[btn.dataset.legal];if(!data)return;legalTitulo.textContent=data.titulo;legalContenido.innerHTML=data.html;modalLegal.classList.add("open");
