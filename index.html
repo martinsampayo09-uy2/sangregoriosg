@@ -94,113 +94,20 @@ radio-player{display:block;width:100%;height:100%}
 .heading p{font-size:13px;color:var(--sub);line-height:1.6}
 .video-box{max-width:860px;margin:0 auto;background:rgba(11,27,46,.92);border:1px solid var(--azul);border-radius:18px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 28px rgba(8,189,245,.16);overflow:hidden}
 .video-box video{display:block;width:100%;max-height:500px;border-radius:12px;background:#040c18;object-fit:contain}
-
-/* ===== GALERÍA · TODAS LAS IMÁGENES MISMO TAMAÑO (16:10 fijo) ===== */
-.galeria-wrap{
-  position:relative;
-  width:100%;
-  max-width:1000px;
-  margin:0 auto;
-  background:linear-gradient(160deg,#0a1e2d 0%,#061320 100%);
-  border:1px solid #1e5273;
-  border-radius:20px;
-  padding:12px;
-  box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 40px rgba(8,189,245,.08);
-}
-.galeria-stage{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/10;
-  border-radius:14px;
-  overflow:hidden;
-  background:#040c18;
-  box-shadow:inset 0 0 40px rgba(0,0,0,.6);
-}
-.galeria-slide{
-  position:absolute;
-  inset:0;
-  opacity:0;
-  transition:opacity .55s ease;
-  pointer-events:none;
-}
-.galeria-slide.active{
-  opacity:1;
-  pointer-events:auto;
-}
-.galeria-slide img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  display:block;
-}
-.galeria-caption{
-  position:absolute;
-  left:0; right:0; bottom:0;
-  padding:32px 22px 16px;
-  background:linear-gradient(0deg,rgba(2,10,18,.95) 20%,rgba(2,10,18,.55) 75%,transparent);
-  color:#fff;
-  font-size:14px;
-  font-weight:800;
-  letter-spacing:.3px;
-  text-shadow:0 2px 8px rgba(0,0,0,.8);
-}
-.galeria-caption small{
-  display:block;
-  font-size:10.5px;
-  color:#8fd0ff;
-  font-weight:900;
-  letter-spacing:1.4px;
-  text-transform:uppercase;
-  margin-bottom:4px;
-  text-shadow:0 0 10px rgba(8,189,245,.7);
-}
-.galeria-arrow{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  z-index:5;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  border:1px solid rgba(8,189,245,.85);
-  background:rgba(6,19,35,.85);
-  backdrop-filter:blur(6px);
-  color:#dff8ff;
-  font-size:22px;
-  line-height:1;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  transition:.22s;
-  box-shadow:0 6px 18px rgba(0,0,0,.6);
-  font-family:inherit;
-}
+.galeria-wrap{position:relative;width:100%;max-width:1000px;margin:0 auto;background:linear-gradient(160deg,#0a1e2d 0%,#061320 100%);border:1px solid #1e5273;border-radius:20px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 40px rgba(8,189,245,.08)}
+.galeria-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#040c18;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.galeria-slide{position:absolute;inset:0;opacity:0;transition:opacity .55s ease;pointer-events:none}
+.galeria-slide.active{opacity:1;pointer-events:auto}
+.galeria-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.galeria-caption{position:absolute;left:0;right:0;bottom:0;padding:32px 22px 16px;background:linear-gradient(0deg,rgba(2,10,18,.95) 20%,rgba(2,10,18,.55) 75%,transparent);color:#fff;font-size:14px;font-weight:800;letter-spacing:.3px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.galeria-caption small{display:block;font-size:10.5px;color:#8fd0ff;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:4px;text-shadow:0 0 10px rgba(8,189,245,.7)}
+.galeria-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(8,189,245,.85);background:rgba(6,19,35,.85);backdrop-filter:blur(6px);color:#dff8ff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.22s;box-shadow:0 6px 18px rgba(0,0,0,.6);font-family:inherit}
 .galeria-arrow:hover{background:var(--azul);color:#001321;transform:translateY(-50%) scale(1.08)}
 .galeria-arrow.prev{left:14px}
 .galeria-arrow.next{right:14px}
-.galeria-dots{
-  display:flex;
-  justify-content:center;
-  gap:7px;
-  margin-top:14px;
-}
-.galeria-dot{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#1d4d70;
-  border:0;
-  padding:0;
-  cursor:pointer;
-  transition:.2s;
-}
-.galeria-dot.active{
-  background:var(--azul);
-  transform:scale(1.3);
-  box-shadow:0 0 10px rgba(8,189,245,.8);
-}
-
+.galeria-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.galeria-dot{width:8px;height:8px;border-radius:50%;background:#1d4d70;border:0;padding:0;cursor:pointer;transition:.2s}
+.galeria-dot.active{background:var(--azul);transform:scale(1.3);box-shadow:0 0 10px rgba(8,189,245,.8)}
 .grid-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{background:rgba(11,27,46,.88);backdrop-filter:blur(9px);border:1px solid var(--border);border-radius:16px;padding:22px 18px;transition:.3s;box-shadow:0 7px 22px #0003;display:flex;align-items:flex-start;gap:14px}
 .card:hover{transform:translateY(-5px);border-color:var(--azul);box-shadow:0 14px 30px #08bdf522}
@@ -210,22 +117,7 @@ radio-player{display:block;width:100%;height:100%}
 .carousel-wrap{position:relative}
 .carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 8px;scrollbar-width:none}
 .carousel-track::-webkit-scrollbar{display:none}
-.sug-card{
-  flex:0 0 calc(50% - 7px);
-  scroll-snap-align:start;
-  position:relative;
-  background:linear-gradient(160deg,#123247 0%,#0a1e2d 55%,#071621 100%);
-  border:1px solid #1e5273;
-  border-radius:2px 18px 2px 18px;
-  padding:22px 15px 15px;
-  transition:.3s;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:10px;
-  min-height:185px;
-  overflow:hidden;
-  box-shadow:-4px -4px 0 #061320, 4px 4px 0 rgba(8,189,245,.14), 0 8px 20px rgba(0,0,0,.35);}
+.sug-card{flex:0 0 calc(50% - 7px);scroll-snap-align:start;position:relative;background:linear-gradient(160deg,#123247 0%,#0a1e2d 55%,#071621 100%);border:1px solid #1e5273;border-radius:2px 18px 2px 18px;padding:22px 15px 15px;transition:.3s;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:185px;overflow:hidden;box-shadow:-4px -4px 0 #061320, 4px 4px 0 rgba(8,189,245,.14), 0 8px 20px rgba(0,0,0,.35)}
 .sug-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--verde),var(--azul))}
 .sug-card:hover{border-color:var(--verde);transform:translateY(-4px) rotate(.3deg);box-shadow:-4px -4px 0 #061320, 4px 4px 0 rgba(0,255,136,.22), 0 14px 28px rgba(0,255,136,.14)}
 .sug-badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#06202c;background:var(--verde);padding:3px 9px;border-radius:4px;margin-bottom:8px;align-self:flex-start;box-shadow:0 0 10px rgba(0,255,136,.35)}
@@ -322,7 +214,6 @@ footer strong{display:block;color:#fff;margin-top:8px}
 .sg-chat-win.open{display:flex;animation:msgIn .25s ease}
 .sg-chat-head{background:linear-gradient(135deg,#082530,#0a3a48);padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
 .sg-chat-head strong{font-size:13px;color:#fff;display:flex;align-items:center;gap:7px}
-.sg-chat-sub{font-size:10px;color:#70efff;font-weight:700;display:block}
 .sg-chat-close{background:none;border:0;color:var(--sub);font-size:18px;cursor:pointer;transition:.2s}
 .sg-chat-close:hover{color:#fff;transform:rotate(90deg)}
 .sg-chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:rgba(6,19,35,.85);font-size:12.5px}
@@ -462,8 +353,8 @@ footer strong{display:block;color:#fff;margin-top:8px}
   <div class="galeria-wrap reveal" id="galeriaCarousel">
     <div class="galeria-stage">
       <div class="galeria-slide active">
-        <img src="https://i.ibb.co/x8PRQyrX/FB-IMG-1797214354148.jpg" alt="San Gregorio de Polanco" loading="lazy">
-        <div class="galeria-caption"><small>San Gregorio de Polanco</small>La península sobre el Río Negro</div>
+        <img src="https://i.ibb.co/C3HV8Zrq/Screenshot-20261212-233422-Instagram.jpg" alt="San Gregorio de Polanco" loading="lazy">
+        <div class="galeria-caption"><small>FUTBOLISTA </small>POLANQUEÑO</div>
       </div>
       <div class="galeria-slide">
         <img src="https://i.ibb.co/nqDmF8tL/FB-IMG-1797214257485.jpg" alt="San Gregorio de Polanco" loading="lazy">
@@ -543,21 +434,6 @@ footer strong{display:block;color:#fff;margin-top:8px}
 <textarea class="wa-textarea" id="waMensaje" placeholder="Escribí acá tu consulta para Ramiro..." required></textarea>
 <button type="submit" class="btn wa-btn">📲 ENVIAR CONSULTA POR WHATSAPP</button>
 </form></div></div></section>
-<section class="banner-final reveal" id="finalCarousel">
-  <div class="book">
-    <div class="book-inner">
-      <div class="book-spread active">
-        <div class="book-page-img">
-          <img src="https://i.ibb.co/m5dnpZZk/Screenshot-20261213-042533-Chrome.jpg" alt="San Gregorio de Polanco" loading="lazy" onerror="this.onerror=null;this.src='https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg';"></div>
-</div> <div class="book-spread">
-        <div class="book-page-img">
-          <img src="https://i.ibb.co/C3HV8Zrq/Screenshot-20261212-233422-Instagram.jpg" alt="San Gregorio de Polanco" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85';"> </div> </div>   </div>
-  <button type="button" class="book-arrow prev" id="bookPrev" aria-label="Imagen anterior">‹</button>
-    <button type="button" class="book-arrow next" id="bookNext" aria-label="Imagen siguiente">›</button>  </div>
-<div class="book-footer-bar">
-    <span id="bookCounter">Imagen 1 / 2</span>
-    <div class="book-dots" id="bookDots"></div>
-  </div></section></main>
 <footer> <div class="footer-logo">
     <a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span></a>
 <strong>SAN GREGORIO DE POLANCO · TACUAREMBÓ, Uy</strong> </div>
@@ -636,7 +512,6 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
   const prevBtn=wrap.querySelector('.galeria-arrow.prev');
   const nextBtn=wrap.querySelector('.galeria-arrow.next');
   if(!slides.length||!dotsBox)return;
-
   slides.forEach((_,i)=>{
     const d=document.createElement('button');
     d.type='button';
@@ -699,9 +574,9 @@ wrap.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true})
     const msg=encodeURIComponent(`Hola Ramiro, quiero consultar por alojamiento en ${item.nombre} (San Gregorio de Polanco).`);
     return `
       <article class="aloj-card">
-        <div class="aloj-thumb"><img src="${item.foto}" alt="${item.nombre}" loading="lazy"></div>
+  <div class="aloj-thumb"><img src="${item.foto}" alt="${item.nombre}" loading="lazy"></div>
         <div class="aloj-body">
-          <span class="aloj-tipo">${item.etiqueta}</span>
+<span class="aloj-tipo">${item.etiqueta}</span>
           <h3>${item.nombre}</h3>
           <div class="aloj-meta">
 <span class="aloj-rating">${item.rating} ${item.resenas}</span>
