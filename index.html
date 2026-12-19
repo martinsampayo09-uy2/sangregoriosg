@@ -597,7 +597,7 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <select class="wa-select" id="waMotivo">
 <option value="Grupo de WhatsApp">💬 Unirme al Grupo de WhatsApp</option><option value="Alojamientos">🏨 Alojamientos</option><option value="Servicios y trabajos">🛠️ Servicios y trabajos</option><option value="Deliverys">🛵 Deliverys</option><option value="Acampada">🏕️ Lugar para acampar</option><option value="Turismo">🏖️ Turismo y paseos</option><option value="Sugerencia">✉️ Enviar una sugerencia</option><option value="Consulta general">📢 Otra consulta / Información</option>
 </select></div>
-<textarea class="wa-textarea" id="waMensaje" placeholder="Escribí acá tu consulta para Ramiro..." required></textarea>
+<textarea class="wa-textarea" id="waMensaje" placeholder="Escribí acá tu consulta..." required></textarea>
 <button type="submit" class="btn wa-btn">📲 ENVIAR CONSULTA POR WHATSAPP</button>
 </form>
 
@@ -933,14 +933,28 @@ document.getElementById("widgetSugerencia").addEventListener("click",abrirSug);
 document.getElementById("btnAbrirSugerenciaCard").addEventListener("click",abrirSug);
 document.getElementById("cerrarModalSug").addEventListener("click",()=>modalSug.classList.remove("open"));
 modalSug.addEventListener("click",e=>{if(e.target===modalSug)modalSug.classList.remove("open")});
+
+// Sugerencias -> WhatsApp 59899295848
 document.getElementById("formModalSug").addEventListener("submit",function(e){
-e.preventDefault();const n=document.getElementById("sugNombre").value.trim(),t=document.getElementById("sugTexto").value.trim();
-const msg=`Hola Ramiro, soy *${n}*.\n*Sugerencia para San Gregorio:* ${t}`;
-window.open(`https://wa.me/59894437594?text=${encodeURIComponent(msg)}`,"_blank","noopener");modalSug.classList.remove("open");this.reset();});
+e.preventDefault();
+const n=document.getElementById("sugNombre").value.trim(),t=document.getElementById("sugTexto").value.trim();
+const msg=`Hola, soy *${n}*.\n*Sugerencia para San Gregorio:* ${t}`;
+window.open(`https://wa.me/59899295848?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+modalSug.classList.remove("open");
+this.reset();
+});
+
+// Formulario de contacto -> Si es "Sugerencia" va al 59899295949, el resto al 59894437594
 document.getElementById("miniWaForm").addEventListener("submit",function(e){
-e.preventDefault();const nombre=document.getElementById("waNombre").value.trim(),motivo=document.getElementById("waMotivo").value,msg=document.getElementById("waMensaje").value.trim();
-const texto=`Hola Ramiro, soy *${nombre}*.\n*Motivo:* ${motivo}\n*Consulta:* ${msg}`;
-window.open(`https://wa.me/59894437594?text=${encodeURIComponent(texto)}`,"_blank","noopener");});
+e.preventDefault();
+const nombre=document.getElementById("waNombre").value.trim(),motivo=document.getElementById("waMotivo").value,msg=document.getElementById("waMensaje").value.trim();
+const esSugerencia=motivo==="Sugerencia";
+const tel=esSugerencia?"59899295949":"59894437594";
+const texto=esSugerencia
+  ? `Hola, soy *${nombre}*.\n*Motivo:* ${motivo}\n*Sugerencia:* ${msg}`
+  : `Hola Ramiro, soy *${nombre}*.\n*Motivo:* ${motivo}\n*Consulta:* ${msg}`;
+window.open(`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`,"_blank","noopener");
+});
 
 const modalLegal=document.getElementById("modalLegal"),legalTitulo=document.getElementById("legalTitulo"),legalContenido=document.getElementById("legalContenido");
 const textosLegales={
@@ -958,7 +972,9 @@ document.getElementById("sgBotClose").addEventListener("click",()=>sgWin.classLi
 function responderSanGregorio(texto){
 const t=texto.toLowerCase();
 const wa=`<a href='https://wa.me/59894437594?text=Hola%20Ramiro%2C%20vengo%20desde%20el%20chat%20de%20San%20Gregorio.' target='_blank' rel='noopener'>WhatsApp 094 437 594</a>`;
-if(t.includes("hola")||t.includes("buenas")||t.includes("buen día")||t.includes("saludos"))return"¡Hola! 👋 Preguntame por <b>historia, cultura, turismo, caviar, eventos, alojamientos, ubicación, playas, museo, balsa, comida, acampada o el grupo de WhatsApp</b>.";
+const waSug=`<a href='https://wa.me/59899295949?text=Hola%2C%20tengo%20una%20sugerencia%20para%20la%20web%20de%20San%20Gregorio.' target='_blank' rel='noopener'>WhatsApp 099 295 949</a>`;
+if(t.includes("hola")||t.includes("buenas")||t.includes("buen día")||t.includes("saludos"))return"¡Hola! 👋 Preguntame por <b>historia, cultura, turismo, caviar, eventos, alojamientos, ubicación, playas, museo, balsa, comida, acampada, sugerencias o el grupo de WhatsApp</b>.";
+if(t.includes("sugerenc"))return"✉️ Podés enviar tus sugerencias para la web directamente al "+waSug+" o usando el botón <b>ESCRIBIR</b> en la sección Sugerencias.";
 if(t.includes("historia")||t.includes("fundac")||t.includes("1853")||t.includes("suárez")||t.includes("suarez"))return"<b>San Gregorio de Polanco</b> fue fundado el <b>16 de noviembre de 1853</b> por el Gral. <b>José Gregorio Suárez</b> en el histórico 'Paso de Polanco'. En 1945 la Represa de Rincón del Bonete transformó el paisaje. 📜";
 if(t.includes("cultura")||t.includes("museo")||t.includes("maav")||t.includes("mural")||t.includes("arte"))return"El <b>Museo Abierto de Artes Visuales (MAAV)</b> 🎨, inaugurado el 10/04/1993, es el primero de Latinoamérica: cerca de <b>100 murales y esculturas</b> de artistas como Clever Lara, Páez Vilaró y Octavio Podestá. Muchos tienen códigos QR interactivos.";
 if(t.includes("caviar")||t.includes("esturion")||t.includes("esturión"))return"🥂 San Gregorio de Polanco es <b>capital del caviar sostenible</b>: se crían esturiones y se exporta caviar 100% sostenible a más de <b>20 países</b>, incluyendo restaurantes con <b>estrellas Michelin</b>. ¡Un orgullo local!";
