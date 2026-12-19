@@ -7,6 +7,27 @@
 <meta name="description" content="San Gregorio de Polanco: historia, cultura, Museo Abierto de Artes Visuales, turismo, playas, caviar sostenible, eventos, alojamientos, servicios, radio, clima y comunidad.">
 <title>San Gregorio de Polanco · Tacuarembó · Uruguay</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<!--
+═══════════════════════════════════════════════════════════════════
+  🖼️ GUÍA RÁPIDA: ICONOS CON IMÁGENES EN LINK
+═══════════════════════════════════════════════════════════════════
+  Los iconos usan SVG a color de Iconify (Noto Emoji de Google).
+  Formato de URL: https://api.iconify.design/noto/{nombre}.svg
+
+  ▶️ PARA CAMBIAR CUALQUIER ICONO:
+     1. Buscá en el código el comentario "🖼️ ICONO:"
+     2. Reemplazá la URL por otra de Iconify.
+     3. Podés cambiar el set cambiando "noto" por:
+        • fluent-emoji-flat  (Microsoft, color)
+        • twemoji            (Twitter, color)
+        • mdi                (Material, monocromo)
+     4. Buscar nombres: https://icon-sets.iconify.design/noto/
+
+  📸 Las FOTOS (hero, galería, alojamientos, camping) SON LAS ORIGINALES.
+═══════════════════════════════════════════════════════════════════
+-->
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--azul:#08bdf5;--azul2:#087fae;--verde:#00ff88;--fondo:#061323;--card:#0b1b2e;--texto:#fff;--sub:#b5c7d9;--border:#164365;--aviso-h:32px;--header-h:74px}
@@ -52,6 +73,8 @@ nav a:hover{color:var(--azul)}
 .marquee-track{display:flex;width:max-content;animation:move 32s linear infinite}
 .marquee span{white-space:nowrap;color:#c6f8ff;font-size:12px;font-weight:800;letter-spacing:1px;padding:0 25px}
 .marquee span:after{content:"◆";color:var(--azul);margin-left:45px}
+
+/* 📸 IMAGEN ORIGINAL: HERO */
 .hero{min-height:380px;padding:55px 6%;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(100deg,#040c18eb,#061323a6,#040c188c),url("https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg") center/cover;border-bottom:1px solid #08bdf544}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 80%,#08bdf522,transparent 50%);animation:glow 7s infinite alternate}
 .hero-text{max-width:680px;position:relative;z-index:2;animation:rise 1s both}
@@ -107,9 +130,13 @@ radio-player{display:block;width:100%;height:100%}
 .grid-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{background:#0b1b2ee0;border:1px solid var(--border);border-radius:16px;padding:22px 18px;transition:.3s;box-shadow:0 7px 22px #0003;display:flex;align-items:flex-start;gap:14px}
 .card:hover{transform:translateY(-5px);border-color:var(--azul);box-shadow:0 14px 30px #08bdf522}
-.card-icon{flex:0 0 48px;width:48px;height:48px;border-radius:13px;background:#08bdf51c;border:1px solid #08bdf555;display:grid;place-items:center;font-size:23px}
+.card-icon{flex:0 0 48px;width:48px;height:48px;border-radius:13px;background:#08bdf51c;border:1px solid #08bdf555;display:grid;place-items:center;overflow:hidden}
 .card h3{font-size:15px;margin-bottom:6px}
 .card p{font-size:12.5px;line-height:1.55;color:var(--sub)}
+
+/* 🖼️ ICONOS CON IMÁGENES (Noto Emoji vía Iconify) */
+.card-icon img,.dato-icon img{width:100%;height:100%;object-fit:contain;padding:9px;display:block}
+
 .carousel-wrap{position:relative;width:100%}
 .carousel-track,.aloj-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}
 .carousel-track::-webkit-scrollbar,.aloj-track::-webkit-scrollbar{display:none}
@@ -128,6 +155,8 @@ radio-player{display:block;width:100%;height:100%}
 .aloj-card h3{font-size:15.5px}
 .aloj-meta{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;font-size:12px;font-weight:800}
 .aloj-rating{color:#ffd54f}.aloj-precio{color:var(--azul)}
+
+/* 📸 IMAGEN ORIGINAL: CAMPING */
 .camp{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
 .camp-image{min-height:340px;height:100%;border-radius:18px;border:1px solid var(--border);background:linear-gradient(0deg,#061323aa,transparent 55%),url("https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1100&q=85") center/cover;position:relative}
 .camp-image:after{content:"NATURALEZA · TRANQUILIDAD · AIRE LIBRE";position:absolute;bottom:20px;left:20px;font-size:12px;font-weight:900}
@@ -216,7 +245,8 @@ footer{border-top:1px solid var(--border);padding:32px 5% 120px;text-align:cente
 
 .feature-card{background:linear-gradient(135deg,#0b1b2e,#082238 60%,#0a2a44);border:2px solid var(--verde);border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 14px 40px #00ff8822;position:relative;overflow:hidden}
 .feature-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#00ff8811,transparent 60%);pointer-events:none}
-.feature-card .big-icon{font-size:64px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 0 20px #00ff8855)}
+.feature-card .big-icon{width:96px;height:96px;margin:0 auto 16px;position:relative;z-index:1}
+.feature-card .big-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 20px #00ff8866);display:block}
 .feature-card h3{font-size:clamp(20px,3vw,26px);color:var(--verde);margin-bottom:12px;letter-spacing:.3px}
 .feature-card p{font-size:14px;color:#cce7f7;line-height:1.75;max-width:720px;margin:0 auto}
 .feature-card .feature-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:20px}
@@ -232,12 +262,13 @@ footer{border-top:1px solid var(--border);padding:32px 5% 120px;text-align:cente
 
 .dato-card{background:#0b1b2ee0;border:1px solid var(--border);border-radius:14px;padding:18px 16px;display:flex;gap:14px;align-items:flex-start;transition:.3s}
 .dato-card:hover{border-color:var(--azul);transform:translateY(-3px)}
-.dato-icon{flex:0 0 44px;width:44px;height:44px;border-radius:11px;background:#08bdf51c;border:1px solid #08bdf555;display:grid;place-items:center;font-size:21px}
+.dato-icon{flex:0 0 44px;width:44px;height:44px;border-radius:11px;background:#08bdf51c;border:1px solid #08bdf555;display:grid;place-items:center;overflow:hidden}
 .dato-card h4{font-size:14px;color:var(--azul);margin-bottom:4px}
 .dato-card p{font-size:12.5px;color:var(--sub);line-height:1.55}
 
 .nota-destacada{background:linear-gradient(120deg,#08243aee,#0b1b2eee);border:1px solid var(--azul);border-left:5px solid var(--verde);border-radius:14px;padding:20px 22px;margin-top:20px;display:flex;gap:14px;align-items:flex-start}
-.nota-destacada .nota-icon{font-size:28px;line-height:1}
+.nota-destacada .nota-icon{width:34px;height:34px;flex-shrink:0}
+.nota-destacada .nota-icon img{width:100%;height:100%;object-fit:contain;display:block}
 .nota-destacada p{font-size:12.5px;color:#cce7f7;line-height:1.65}
 .nota-destacada strong{color:var(--verde)}
 
@@ -256,7 +287,8 @@ nav.open{display:flex}nav a{font-size:13px}
 .widget-cell{min-height:132px;padding:12px 6px}
 .grid-2col{grid-template-columns:repeat(2,1fr);gap:10px}
 .card{flex-direction:column;padding:14px 12px;gap:10px;border-radius:13px}
-.card-icon{flex:none;width:40px;height:40px;font-size:20px}
+.card-icon{flex:none;width:40px;height:40px}
+.card-icon img,.dato-icon img{padding:7px}
 .card h3{font-size:13.5px;margin-bottom:4px}.card p{font-size:11.5px;line-height:1.45}
 .sug-card{flex:0 0 calc(50% - 5px);padding:16px 11px 12px;gap:8px;min-height:165px}
 .sug-card h3{font-size:13.5px}.sug-card p{font-size:11px;line-height:1.45}
@@ -281,11 +313,12 @@ nav.open{display:flex}nav a{font-size:13px}
 .sg-bot-btn{right:14px;bottom:68px}
 #mapaTuristico{height:330px}
 .feature-card{padding:24px 16px}
-.feature-card .big-icon{font-size:48px}
+.feature-card .big-icon{width:72px;height:72px;margin-bottom:12px}
 .feature-card .stat{min-width:90px;padding:8px 12px}
 .feature-card .stat b{font-size:16px}
 .timeline{padding-left:30px}
 .timeline-item:before{left:-26px}
+.dato-icon{flex:0 0 40px;width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head>
@@ -303,6 +336,7 @@ nav.open{display:flex}nav a{font-size:13px}
 </aside>
 
 <header id="siteHeader">
+<!-- 📸 IMAGEN ORIGINAL: LOGO -->
 <a class="logo" href="#inicio"><span class="logo-icon"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="San Gregorio de Polanco"></span><span>SAN GREGORIO <b>DE POLANCO</b></span></a>
 <button class="menu" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
 <nav id="nav">
@@ -341,15 +375,22 @@ nav.open{display:flex}nav a{font-size:13px}
 
 <section class="section" id="video" style="padding-bottom:12px">
 <div class="heading reveal"><div class="kicker">🎬 Presentación</div><h2>SAN GREGORIO EN VIDEO</h2><p>Mirá el video destacado de San Gregorio de Polanco.</p></div>
+<!-- 📸 IMAGEN ORIGINAL: VIDEO (póster) -->
 <div class="video-box reveal"><video src="https://cdn.mp4tourl.com/video/free/8fcdc3f0-b3af-4e20-87f0-0c5730b5dfbc.mp4" controls playsinline preload="metadata" poster="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg"></video></div></section>
 
 <section class="section" id="galeria" style="padding-top:12px">
 <div class="galeria-wrap reveal" id="galeriaCarousel"><div class="galeria-stage">
+<!-- 📸 IMAGEN ORIGINAL 1: GALERÍA - Futbolista -->
 <div class="galeria-slide active"><img src="https://i.ibb.co/C3HV8Zrq/Screenshot-20261212-233422-Instagram.jpg" alt="San Gregorio de Polanco" loading="lazy"><div class="galeria-caption"><small>FUTBOLISTA</small>POLANQUEÑO</div></div>
+<!-- 📸 IMAGEN ORIGINAL 2: GALERÍA - Paisaje -->
 <div class="galeria-slide"><img src="https://i.ibb.co/nqDmF8tL/FB-IMG-1797214257485.jpg" alt="Paisaje" loading="lazy"><div class="galeria-caption"><small>Paisaje</small>Colores y calma del pueblo</div></div>
+<!-- 📸 IMAGEN ORIGINAL 3: GALERÍA - Vista panorámica -->
 <div class="galeria-slide"><img src="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg" alt="Vista panorámica" loading="lazy"><div class="galeria-caption"><small>Vista panorámica</small>San Gregorio de Polanco</div></div>
+<!-- 📸 IMAGEN ORIGINAL 4: GALERÍA - Playa -->
 <div class="galeria-slide"><img src="https://i.ibb.co/rRJ099n8/file-000000004640820e9a74e1aedbf038ca.png" alt="Playa" loading="lazy" onerror="this.onerror=null;this.src='https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg'"><div class="galeria-caption"><small>Playas de arena blanca</small>Más de 20 km de costa sobre el Río Negro</div></div>
+<!-- 📸 IMAGEN ORIGINAL 5: GALERÍA - Naturaleza -->
 <div class="galeria-slide"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1400&q=85" alt="Naturaleza" loading="lazy"><div class="galeria-caption"><small>Naturaleza</small>Monte nativo y aire libre</div></div>
+<!-- 📸 IMAGEN ORIGINAL 6: GALERÍA - Atardecer -->
 <div class="galeria-slide"><img src="https://i.ibb.co/BV2TyYnq/file-000000000018820eb320b794a558b407.png" alt="Atardecer" loading="lazy" onerror="this.onerror=null;this.src='https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg'"><div class="galeria-caption"><small>Atardeceres</small>El sol cayendo sobre el río</div></div>
 <button type="button" class="galeria-arrow prev" aria-label="Imagen anterior">‹</button><button type="button" class="galeria-arrow next" aria-label="Imagen siguiente">›</button>
 </div><div class="galeria-dots" id="galeriaDots"></div></div></section>
@@ -368,9 +409,12 @@ nav.open{display:flex}nav a{font-size:13px}
 </div>
 </div>
 <div class="reveal">
-<div class="card"><div class="card-icon">🏛️</div><div><h3>Museo Histórico Casa Muga</h3><p>Antiguo almacén de la década de 1920 que conserva artículos y memoria de la historia local.</p></div></div>
-<div class="card" style="margin-top:14px"><div class="card-icon">🪨</div><div><h3>Museo Municipal de las Bochas</h3><p>Colección de fósiles y piezas reunidas en las márgenes del Río Negro, ventana a la prehistoria regional.</p></div></div>
-<div class="nota-destacada"><div class="nota-icon">🌊</div><p><strong>El Pueblo Sumergido:</strong> cuando el embalse baja, aún emergen cimientos y troncos del poblado original cubierto por las aguas. Un atractivo histórico y fotográfico único en Uruguay.</p></div>
+<!-- 🖼️ ICONO: Museo Casa Muga -->
+<div class="card"><div class="card-icon"><img src="https://api.iconify.design/noto/classical-building.svg" alt="Museo" loading="lazy"></div><div><h3>Museo Histórico Casa Muga</h3><p>Antiguo almacén de la década de 1920 que conserva artículos y memoria de la historia local.</p></div></div>
+<!-- 🖼️ ICONO: Museo Bochas -->
+<div class="card" style="margin-top:14px"><div class="card-icon"><img src="https://api.iconify.design/noto/rock.svg" alt="Fósiles" loading="lazy"></div><div><h3>Museo Municipal de las Bochas</h3><p>Colección de fósiles y piezas reunidas en las márgenes del Río Negro, ventana a la prehistoria regional.</p></div></div>
+<!-- 🖼️ ICONO: Nota Pueblo Sumergido -->
+<div class="nota-destacada"><div class="nota-icon"><img src="https://api.iconify.design/noto/water-wave.svg" alt="Pueblo sumergido" loading="lazy"></div><p><strong>El Pueblo Sumergido:</strong> cuando el embalse baja, aún emergen cimientos y troncos del poblado original cubierto por las aguas. Un atractivo histórico y fotográfico único en Uruguay.</p></div>
 </div>
 </div></section>
 
@@ -378,7 +422,8 @@ nav.open{display:flex}nav a{font-size:13px}
 <section class="section" id="cultura" style="padding-top:10px">
 <div class="heading reveal"><div class="kicker">🎨 Orgullo polanqueño</div><h2>MUSEO ABIERTO DE ARTES VISUALES</h2><p>El primer Museo Abierto de Artes Visuales de Latinoamérica: las calles del pueblo son una galería a cielo abierto.</p></div>
 <div class="feature-card reveal">
-<div class="big-icon">🎨</div>
+<!-- 🖼️ ICONO: MAAV -->
+<div class="big-icon"><img src="https://api.iconify.design/noto/artist-palette.svg" alt="Museo Abierto" loading="lazy"></div>
 <h3>MAAV · MAAIS</h3>
 <p>Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Museo Abierto convierte las calles de San Gregorio de Polanco en una galería única. Cerca de <strong style="color:#00ff88">100 murales y esculturas</strong> de artistas nacionales e internacionales como <strong>Clever Lara, Carlos Páez Vilaró, Octavio Podestá, Ana María Poggi y Gustavo Alamón</strong> se exhiben a cielo abierto, integrándose al paisaje y la vida cotidiana del pueblo.</p>
 <div class="feature-stats">
@@ -389,37 +434,52 @@ nav.open{display:flex}nav a{font-size:13px}
 </div>
 </div>
 <div class="grid-2col" style="margin-top:20px">
-<article class="card reveal"><div class="card-icon">📱</div><div><h3>Recorrido interactivo</h3><p>Muchos murales cuentan con <strong>códigos QR</strong> para conocer la obra y su autor. El proyecto <strong>"Murales Animados"</strong> ofrece una experiencia lúdica con 10 piezas que esconden un mundo interior oculto.</p></div></article>
-<article class="card reveal"><div class="card-icon">🎭</div><div><h3>Casa de la Cultura</h3><p>Escenario de ciclos musicales, talleres y actividades culturales durante todo el año, sede de los "Toques de Verano".</p></div></article>
-<article class="card reveal"><div class="card-icon">🖼️</div><div><h3>Esculturas urbanas</h3><p>Obras tridimensionales integradas al espacio público que acompañan el recorrido por el pueblo y la costanera.</p></div></article>
-<article class="card reveal"><div class="card-icon">🌎</div><div><h3>Proyección internacional</h3><p>El MAAV es reconocido como referente latinoamericano de arte público y atrae visitantes y artistas de todo el mundo.</p></div></article>
+<!-- 🖼️ ICONO: Recorrido interactivo -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/mobile-phone.svg" alt="Recorrido interactivo" loading="lazy"></div><div><h3>Recorrido interactivo</h3><p>Muchos murales cuentan con <strong>códigos QR</strong> para conocer la obra y su autor. El proyecto <strong>"Murales Animados"</strong> ofrece una experiencia lúdica con 10 piezas que esconden un mundo interior oculto.</p></div></article>
+<!-- 🖼️ ICONO: Casa de la Cultura -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/performing-arts.svg" alt="Casa de la Cultura" loading="lazy"></div><div><h3>Casa de la Cultura</h3><p>Escenario de ciclos musicales, talleres y actividades culturales durante todo el año, sede de los "Toques de Verano".</p></div></article>
+<!-- 🖼️ ICONO: Esculturas urbanas -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/framed-picture.svg" alt="Esculturas urbanas" loading="lazy"></div><div><h3>Esculturas urbanas</h3><p>Obras tridimensionales integradas al espacio público que acompañan el recorrido por el pueblo y la costanera.</p></div></article>
+<!-- 🖼️ ICONO: Proyección internacional -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/globe-showing-americas.svg" alt="Proyección internacional" loading="lazy"></div><div><h3>Proyección internacional</h3><p>El MAAV es reconocido como referente latinoamericano de arte público y atrae visitantes y artistas de todo el mundo.</p></div></article>
 </div></section>
 
 <!-- ============ TURISMO ============ -->
 <section class="section" id="turismo" style="padding-top:10px">
 <div class="heading reveal"><div class="kicker">🏖️ Sol y Río</div><h2>TURISMO Y NATURALEZA</h2><p>Playas de agua dulce, deportes náuticos y un entorno natural único sobre el embalse de Rincón del Bonete.</p></div>
 <div class="grid-2col">
-<article class="card reveal"><div class="card-icon">🏖️</div><div><h3>Playas de arena blanca</h3><p>La <strong>Playa San Gregorio</strong> ofrece grandes arenales de arena fina, ideales para el descanso y punto de encuentro en verano. La rambla costanera se consolida como paseo imperdible, especialmente al atardecer.</p></div></article>
-<article class="card reveal"><div class="card-icon">🚣</div><div><h3>Actividades náuticas</h3><p>En temporada alta (diciembre a marzo) se ofrecen <strong>alquiler de canoas y kayaks</strong>, paseos en bote y recorridas guiadas por la ciudad y el río.</p></div></article>
-<article class="card reveal"><div class="card-icon">🐦</div><div><h3>Embalse de Rincón del Bonete</h3><p>Un enorme lago artificial sobre el Río Negro, hábitat de rica biodiversidad. Es posible observar <strong>aves, carpinchos y tatús</strong> en su entorno natural.</p></div></article>
-<article class="card reveal"><div class="card-icon">♿</div><div><h3>Playa accesible</h3><p>Se ha mejorado el acceso a la playa para personas con discapacidad, con incorporación de <strong>silla anfibia</strong> y paseos en vehículo eléctrico.</p></div></article>
-<article class="card reveal"><div class="card-icon">🎣</div><div><h3>Pesca artesanal</h3><p>Tradición viva del Río Negro: bagres y otras especies, con jornadas de pesca deportiva y artesanal en el embalse.</p></div></article>
-<article class="card reveal"><div class="card-icon">🌅</div><div><h3>Atardeceres únicos</h3><p>El sol cayendo sobre el río y el embalse regala postales inolvidables desde la rambla y la península.</p></div></article>
+<!-- 🖼️ ICONO: Playas -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/beach-with-umbrella.svg" alt="Playas" loading="lazy"></div><div><h3>Playas de arena blanca</h3><p>La <strong>Playa San Gregorio</strong> ofrece grandes arenales de arena fina, ideales para el descanso y punto de encuentro en verano. La rambla costanera se consolida como paseo imperdible, especialmente al atardecer.</p></div></article>
+<!-- 🖼️ ICONO: Actividades náuticas -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/person-rowing-boat.svg" alt="Actividades náuticas" loading="lazy"></div><div><h3>Actividades náuticas</h3><p>En temporada alta (diciembre a marzo) se ofrecen <strong>alquiler de canoas y kayaks</strong>, paseos en bote y recorridas guiadas por la ciudad y el río.</p></div></article>
+<!-- 🖼️ ICONO: Embalse -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/bird.svg" alt="Embalse" loading="lazy"></div><div><h3>Embalse de Rincón del Bonete</h3><p>Un enorme lago artificial sobre el Río Negro, hábitat de rica biodiversidad. Es posible observar <strong>aves, carpinchos y tatús</strong> en su entorno natural.</p></div></article>
+<!-- 🖼️ ICONO: Playa accesible -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/wheelchair-symbol.svg" alt="Playa accesible" loading="lazy"></div><div><h3>Playa accesible</h3><p>Se ha mejorado el acceso a la playa para personas con discapacidad, con incorporación de <strong>silla anfibia</strong> y paseos en vehículo eléctrico.</p></div></article>
+<!-- 🖼️ ICONO: Pesca artesanal -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/fishing-pole.svg" alt="Pesca artesanal" loading="lazy"></div><div><h3>Pesca artesanal</h3><p>Tradición viva del Río Negro: bagres y otras especies, con jornadas de pesca deportiva y artesanal en el embalse.</p></div></article>
+<!-- 🖼️ ICONO: Atardeceres -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/sunrise.svg" alt="Atardeceres" loading="lazy"></div><div><h3>Atardeceres únicos</h3><p>El sol cayendo sobre el río y el embalse regala postales inolvidables desde la rambla y la península.</p></div></article>
 </div></section>
 
 <section class="section" id="servicios">
 <div class="heading reveal"><div class="kicker">Conectados con la comunidad</div><h2>SERVICIOS E INFORMACIÓN</h2><p>Todo lo que necesitás, en un espacio para vecinos, visitantes y amigos de San Gregorio.</p></div>
 <div class="grid-2col">
-<article class="card reveal"><div class="card-icon">🤝</div><div><h3>Atención al cliente</h3><p>Contacto directo para realizar consultas y recibir atención rápida y personalizada.</p></div></article>
-<article class="card reveal"><div class="card-icon">🛠️</div><div><h3>Servicios y trabajos</h3><p>Compartimos información sobre oficios, servicios locales, trabajos y soluciones.</p></div></article>
-<article class="card reveal"><div class="card-icon">📢</div><div><h3>Información y novedades</h3><p>Avisos importantes, novedades del pueblo e información útil de San Gregorio.</p></div></article>
-<article class="card reveal"><div class="card-icon">🛵</div><div><h3>Deliverys a su servicio</h3><p>Consultá por deliverys, mandados y servicios disponibles en toda la zona.</p></div></article></div></section>
+<!-- 🖼️ ICONO: Atención al cliente -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/handshake.svg" alt="Atención al cliente" loading="lazy"></div><div><h3>Atención al cliente</h3><p>Contacto directo para realizar consultas y recibir atención rápida y personalizada.</p></div></article>
+<!-- 🖼️ ICONO: Servicios y trabajos -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/hammer-and-wrench.svg" alt="Servicios y trabajos" loading="lazy"></div><div><h3>Servicios y trabajos</h3><p>Compartimos información sobre oficios, servicios locales, trabajos y soluciones.</p></div></article>
+<!-- 🖼️ ICONO: Información y novedades -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/megaphone.svg" alt="Información y novedades" loading="lazy"></div><div><h3>Información y novedades</h3><p>Avisos importantes, novedades del pueblo e información útil de San Gregorio.</p></div></article>
+<!-- 🖼️ ICONO: Deliverys -->
+<article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/motor-scooter.svg" alt="Deliverys" loading="lazy"></div><div><h3>Deliverys a su servicio</h3><p>Consultá por deliverys, mandados y servicios disponibles en toda la zona.</p></div></article></div></section>
 
 <!-- ============ GASTRONOMÍA ============ -->
 <section class="section" id="gastronomia" style="padding-top:10px">
 <div class="heading reveal"><div class="kicker">🥂 Del río a la mesa</div><h2>GASTRONOMÍA Y SABORES</h2><p>Un dato de excelencia que distingue a San Gregorio de Polanco a nivel mundial.</p></div>
 <div class="feature-card reveal" style="border-color:#ffd54f;box-shadow:0 14px 40px #ffd54f22">
-<div class="big-icon">🐟</div>
+<!-- 🖼️ ICONO: Caviar -->
+<div class="big-icon"><img src="https://api.iconify.design/noto/fish.svg" alt="Caviar" loading="lazy"></div>
 <h3 style="color:#ffd54f">CAPITAL DEL CAVIAR SOSTENIBLE</h3>
 <p>San Gregorio de Polanco es un <strong style="color:#ffd54f">hábitat ideal para la cría de esturiones</strong> y la producción de <strong style="color:#ffd54f">caviar 100% sostenible</strong>. La granja local exporta a los mercados y restaurantes más exigentes del mundo —varios con <strong style="color:#ffd54f">estrellas Michelin</strong>— en más de 20 países de Europa, Asia y América. Un atractivo gastronómico y productivo de altísimo nivel.</p>
 <div class="feature-stats">
@@ -428,7 +488,8 @@ nav.open{display:flex}nav a{font-size:13px}
 <div class="stat" style="border-color:#ffd54f44"><b style="color:#ffd54f">100%</b><span>Sostenible</span></div>
 </div>
 </div>
-<div class="nota-destacada reveal"><div class="nota-icon">🎣</div><p><strong>Pesca artesanal:</strong> la tradición pesquera del Río Negro sigue viva, ofreciendo productos frescos de la zona y complementando la rica oferta gastronómica local.</p></div>
+<!-- 🖼️ ICONO: Nota Pesca artesanal -->
+<div class="nota-destacada reveal"><div class="nota-icon"><img src="https://api.iconify.design/noto/fishing-pole.svg" alt="Pesca artesanal" loading="lazy"></div><p><strong>Pesca artesanal:</strong> la tradición pesquera del Río Negro sigue viva, ofreciendo productos frescos de la zona y complementando la rica oferta gastronómica local.</p></div>
 </section>
 
 <!-- ============ EVENTOS ============ -->
@@ -474,12 +535,18 @@ nav.open{display:flex}nav a{font-size:13px}
 <section class="section" id="datos" style="padding-top:10px">
 <div class="heading reveal"><div class="kicker">📊 Información práctica</div><h2>DATOS ÚTILES Y COMUNIDAD</h2><p>Información clave para vecinos y visitantes de San Gregorio de Polanco.</p></div>
 <div class="grid-2col">
-<div class="dato-card reveal"><div class="dato-icon">👥</div><div><h4>Población</h4><p>Aproximadamente <strong>3.000 a 3.500 habitantes</strong>. Es la tercera localidad más poblada sobre el Río Negro.</p></div></div>
-<div class="dato-card reveal"><div class="dato-icon">📍</div><div><h4>Ubicación</h4><p>A <strong>140 km al sur de Tacuarembó</strong> y unos <strong>360 km de Montevideo</strong>. Acceso por Rutas 5 y 43.</p></div></div>
-<div class="dato-card reveal"><div class="dato-icon">⛴️</div><div><h4>Balsa del Río Negro</h4><p>Conecta San Gregorio de Polanco con la zona de <strong>La Paloma y Durazno</strong>, siendo un cruce tradicional y atractivo turístico en sí mismo.</p></div></div>
-<div class="dato-card reveal"><div class="dato-icon">🛟</div><div><h4>Seguridad en verano</h4><p>Durante la temporada se intensifica el patrullaje en camping y playa, con servicio de <strong>guardavidas</strong> y Prefectura en el agua.</p></div></div>
-<div class="dato-card reveal"><div class="dato-icon">🗺️</div><div><h4>Departamento</h4><p><strong>Tacuarembó</strong>, Uruguay 🇺🇾. Región norte del país, sobre la cuenca del Río Negro.</p></div></div>
-<div class="dato-card reveal"><div class="dato-icon">📅</div><div><h4>Mejor época para visitar</h4><p><strong>Diciembre a marzo</strong>: temporada de playa, festival y actividades náuticas. El resto del año ofrece tranquilidad y arte todo el año.</p></div></div>
+<!-- 🖼️ ICONO: Población -->
+<div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/busts-in-silhouette.svg" alt="Población" loading="lazy"></div><div><h4>Población</h4><p>Aproximadamente <strong>3.000 a 3.500 habitantes</strong>. Es la tercera localidad más poblada sobre el Río Negro.</p></div></div>
+<!-- 🖼️ ICONO: Ubicación -->
+<div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/round-pushpin.svg" alt="Ubicación" loading="lazy"></div><div><h4>Ubicación</h4><p>A <strong>140 km al sur de Tacuarembó</strong> y unos <strong>360 km de Montevideo</strong>. Acceso por Rutas 5 y 43.</p></div></div>
+<!-- 🖼️ ICONO: Balsa -->
+<div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/ferry.svg" alt="Balsa" loading="lazy"></div><div><h4>Balsa del Río Negro</h4><p>Conecta San Gregorio de Polanco con la zona de <strong>La Paloma y Durazno</strong>, siendo un cruce tradicional y atractivo turístico en sí mismo.</p></div></div>
+<!-- 🖼️ ICONO: Seguridad -->
+<div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/ring-buoy.svg" alt="Seguridad" loading="lazy"></div><div><h4>Seguridad en verano</h4><p>Durante la temporada se intensifica el patrullaje en camping y playa, con servicio de <strong>guardavidas</strong> y Prefectura en el agua.</p></div></div>
+<!-- 🖼️ ICONO: Departamento -->
+<div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/world-map.svg" alt="Departamento" loading="lazy"></div><div><h4>Departamento</h4><p><strong>Tacuarembó</strong>, Uruguay 🇺🇾. Región norte del país, sobre la cuenca del Río Negro.</p></div></div>
+<!-- 🖼️ ICONO: Mejor época -->
+<div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/calendar.svg" alt="Mejor época" loading="lazy"></div><div><h4>Mejor época para visitar</h4><p><strong>Diciembre a marzo</strong>: temporada de playa, festival y actividades náuticas. El resto del año ofrece tranquilidad y arte todo el año.</p></div></div>
 </div></section>
 
 <section class="callout reveal" id="nosotros"><div><h2>¡UNITE A NUESTRO GRUPO!</h2><p>Sumate a la comunidad y mantenete informado sobre San Gregorio de Polanco.</p></div><a class="btn" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20me%20interesa%20unirme%20al%20grupo." target="_blank" rel="noopener">💚 QUIERO UNIRME</a></section>
@@ -598,6 +665,9 @@ function pause(){clearInterval(timer)}function resume(){pause();timer=setInterva
 wrap.addEventListener('mouseenter',pause);wrap.addEventListener('mouseleave',resume);wrap.addEventListener('touchstart',pause,{passive:true});wrap.addEventListener('touchend',resume,{passive:true});
 })();
 
+/* ═══════════════════════════════════════════════════════════════
+   📸 IMÁGENES ORIGINALES DE ALOJAMIENTOS (restauradas)
+   ═══════════════════════════════════════════════════════════════ */
 (function(){
 const fotoBase="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg";
 const fotoCampo="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80";
