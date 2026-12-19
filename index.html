@@ -170,7 +170,6 @@ radio-player{display:block;width:100%;height:100%}
 .sug-card{flex:0 0 calc(50% - 7px);scroll-snap-align:start;background:transparent;border:0;border-bottom:1px solid #1e527399;border-radius:0;padding:18px 8px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:165px}
 .sug-badge{display:inline-block;font-size:9.5px;font-weight:900;color:#06202c;background:var(--verde);padding:3px 9px;border-radius:4px;margin-bottom:8px}
 .sug-card h3{font-size:15.5px;margin-bottom:6px}
-.sug-card h3:before{content:"◆ ";color:var(--verde)}
 .sug-card p{font-size:12px;color:#a8c8dc;line-height:1.55}
 .sug-link{font-size:11.5px;font-weight:900;color:var(--verde);margin-top:4px;background:none;border:0;text-align:left;text-decoration:underline;cursor:pointer}
 .aloj-card{flex:0 0 calc(33.333% - 10px);min-width:250px;scroll-snap-align:start;background:linear-gradient(155deg,#0b1b2e,#082238);border:1px solid #19527a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
@@ -552,7 +551,7 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <article class="sug-card"><div><h3>Puente 🌉</h3><p>Accesos, rutas y conexiones viales para llegar y moverse en los alrededores.</p></div></article>
 <article class="sug-card"><div><h3>Museo Abierto</h3><p>Recorré las calles y admirás decenas de murales y esculturas al aire libre.</p></div></article>
 <article class="sug-card"><div><h3>Costanera y Arena Blanca</h3><p>Disfrutá de las playas tranquilas de agua dulce sobre el Río Negro.</p></div></article>
-<article class="sug-card"><div><h3>Sumá tu Sugerencia</h3><p>¿Tenés un emprendimiento, oficio o dato para recomendar a la comunidad?</p></div><button type="button" class="sug-link" id="btnAbrirSugerenciaCard">Escribir sugerencia →</button></article></div></div></section>
+<article class="sug-card"><div><h3>Sumá tu Sugerencia</h3><p>¿Tenés un emprendimiento, oficio o dato para recomendar a la comunidad?</p></div><button type="button" class="sug-link" id="btnAbrirSugerenciaCard">Escribir sugerencia 📲</button></article></div></div></section>
 
 <section class="section" id="alojamientos" style="padding-top:10px">
 <div class="heading reveal"><h2>🏨 ALOJAMIENTOS</h2><b>⏪️⏩️</b></div>
@@ -944,12 +943,12 @@ modalSug.classList.remove("open");
 this.reset();
 });
 
-// Formulario de contacto -> Si es "Sugerencia" va al 59899295949, el resto al 59894437594
+// Formulario de contacto -> Si es "Sugerencia" va al 59899295848, el resto al 59894437594
 document.getElementById("miniWaForm").addEventListener("submit",function(e){
 e.preventDefault();
 const nombre=document.getElementById("waNombre").value.trim(),motivo=document.getElementById("waMotivo").value,msg=document.getElementById("waMensaje").value.trim();
 const esSugerencia=motivo==="Sugerencia";
-const tel=esSugerencia?"59899295949":"59894437594";
+const tel=esSugerencia?"59899295848":"59894437594";
 const texto=esSugerencia
   ? `Hola, soy *${nombre}*.\n*Motivo:* ${motivo}\n*Sugerencia:* ${msg}`
   : `Hola Ramiro, soy *${nombre}*.\n*Motivo:* ${motivo}\n*Consulta:* ${msg}`;
@@ -972,7 +971,7 @@ document.getElementById("sgBotClose").addEventListener("click",()=>sgWin.classLi
 function responderSanGregorio(texto){
 const t=texto.toLowerCase();
 const wa=`<a href='https://wa.me/59894437594?text=Hola%20Ramiro%2C%20vengo%20desde%20el%20chat%20de%20San%20Gregorio.' target='_blank' rel='noopener'>WhatsApp 094 437 594</a>`;
-const waSug=`<a href='https://wa.me/59899295949?text=Hola%2C%20tengo%20una%20sugerencia%20para%20la%20web%20de%20San%20Gregorio.' target='_blank' rel='noopener'>WhatsApp 099 295 949</a>`;
+const waSug=`<a href='https://wa.me/59899295848?text=Hola%2C%20tengo%20una%20sugerencia%20para%20la%20web%20de%20San%20Gregorio.' target='_blank' rel='noopener'>WhatsApp 099 295 848</a>`;
 if(t.includes("hola")||t.includes("buenas")||t.includes("buen día")||t.includes("saludos"))return"¡Hola! 👋 Preguntame por <b>historia, cultura, turismo, caviar, eventos, alojamientos, ubicación, playas, museo, balsa, comida, acampada, sugerencias o el grupo de WhatsApp</b>.";
 if(t.includes("sugerenc"))return"✉️ Podés enviar tus sugerencias para la web directamente al "+waSug+" o usando el botón <b>ESCRIBIR</b> en la sección Sugerencias.";
 if(t.includes("historia")||t.includes("fundac")||t.includes("1853")||t.includes("suárez")||t.includes("suarez"))return"<b>San Gregorio de Polanco</b> fue fundado el <b>16 de noviembre de 1853</b> por el Gral. <b>José Gregorio Suárez</b> en el histórico 'Paso de Polanco'. En 1945 la Represa de Rincón del Bonete transformó el paisaje. 📜";
