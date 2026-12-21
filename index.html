@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--azul:#08bdf5;--azul2:#087fae;--verde:#00ff88;--fondo:#061323;--card:#0b1b2e;--texto:#fff;--sub:#b5c7d9;--border:#164365;--aviso-h:32px;--header-h:74px}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--aviso-h) + var(--header-h) + 12px)}
+:root{--azul:#08bdf5;--azul2:#087fae;--verde:#00ff88;--fondo:#061323;--card:#0b1b2e;--texto:#fff;--sub:#b5c7d9;--border:#164365;--header-h:74px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
 body{font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;background:var(--fondo);color:var(--texto);overflow-x:hidden;min-height:100vh}
 a{color:inherit;text-decoration:none}
 button,input,textarea,select{font-family:inherit}
@@ -40,15 +40,13 @@ button,input,textarea,select{font-family:inherit}
 @keyframes miniPulse{50%{box-shadow:0 0 28px #08bdf5;transform:scale(1.06)}}
 @keyframes pulseBot{70%{box-shadow:0 0 0 14px #08bdf500}}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.aviso-superior{position:sticky;top:0;z-index:110;background:linear-gradient(90deg,#241804,#3a2606,#241804);border-bottom:1px solid #f59e0b88;color:#fde68a;text-align:center;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.3px;line-height:1.35;}
-.aviso-superior strong{color:#fbbf24;font-weight:900;}
 .sg-side-promo{position:fixed;left:18px;bottom:20px;z-index:95;width:min(300px,calc(100vw - 28px));background:linear-gradient(145deg,#0b1b2ef5,#07273ef2);backdrop-filter:blur(12px);border:1px solid #08bdf5;border-left:4px solid var(--verde);border-radius:14px;padding:12px 34px 12px 14px;box-shadow:0 12px 30px #0009;transform:translateX(calc(-100% - 36px));opacity:0;pointer-events:none;transition:.45s}
 .sg-side-promo.show{transform:translateX(0);opacity:1;pointer-events:auto}
 .sg-side-tag{display:block;font-size:10px;font-weight:900;color:var(--verde);margin-bottom:3px}
 .sg-side-title{font-size:13.5px;font-weight:900;margin-bottom:4px}
 .sg-side-desc{font-size:11.5px;color:#cce7f7;line-height:1.42}
 .sg-side-close{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;border:1px solid #ffffff33;background:#061323;color:#fff;cursor:pointer}
-header{height:var(--header-h);background:#06101ee8;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:var(--aviso-h);z-index:100;gap:15px}
+header{height:var(--header-h);background:#06101ee8;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:100;gap:15px}
 header:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--azul),transparent);background-size:200% 100%;animation:line 4s linear infinite}
 .logo{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:900;letter-spacing:1px}
 .logo-icon{width:45px;height:45px;border:2px solid var(--azul);border-radius:50%;display:grid;place-items:center;background:#061b2c;box-shadow:0 0 15px #08bdf566;overflow:hidden}
@@ -62,8 +60,10 @@ nav a:hover{color:var(--azul)}
 .marquee-track{display:flex;width:max-content;animation:move 32s linear infinite}
 .marquee span{white-space:nowrap;color:#c6f8ff;font-size:12px;font-weight:800;letter-spacing:1px;padding:0 32px}
 .marquee span:after{content:none;margin-left:0}
-.hero{min-height:380px;padding:55px 6%;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(100deg,#040c18eb,#061323a6,#040c188c),url("https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg") center/cover;border-bottom:1px solid #08bdf544}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 80%,#08bdf522,transparent 50%);animation:glow 7s infinite alternate}
+.hero{min-height:480px;padding:70px 6%;display:flex;align-items:center;position:relative;overflow:hidden;background:#040c18;border-bottom:1px solid #08bdf544}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.62;pointer-events:none}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#040c18e6,#06132399,#040c1877);pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 18% 80%,#08bdf522,transparent 50%);animation:glow 7s infinite alternate;pointer-events:none}
 .hero-text{max-width:680px;position:relative;z-index:2;animation:rise 1s both}
 .hero h1{font-size:clamp(36px,6.5vw,68px);line-height:1.02;font-weight:950;margin:18px 0 14px;letter-spacing:-1.5px;text-shadow:0 5px 25px #0009}
 .hero h1 span{color:var(--azul);display:block}
@@ -101,8 +101,25 @@ radio-player{display:block;width:100%;height:100%}
 .kicker{font-size:11px;color:var(--azul);font-weight:900;letter-spacing:2px;text-transform:uppercase}
 .heading h2{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:clamp(22px,4vw,34px);margin:8px 0;text-shadow:0 0 22px #08bdf544}
 .heading p{font-size:13px;color:var(--sub);line-height:1.6}
-.video-box{max-width:860px;margin:auto;background:#0b1b2e;border:1px solid var(--azul);border-radius:18px;padding:14px;box-shadow:0 16px 40px #0009}
-.video-box video{display:block;width:100%;max-height:500px;border-radius:12px;background:#040c18;object-fit:contain}
+.video-grid{max-width:1060px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.video-card{position:relative;width:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#040c18;box-shadow:0 12px 32px #0009}
+.video-card video{display:block;width:100%;height:100%;object-fit:cover;background:#040c18}
+.video-card:not(.playing) video::-webkit-media-controls{display:none!important}
+.video-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:linear-gradient(180deg,#00000033,transparent 35%,transparent 60%,#00000099);transition:opacity .25s;z-index:2}
+.video-card.playing .video-ui{opacity:0;pointer-events:none}
+.video-top{display:flex;justify-content:flex-end}
+.video-fs-btn{width:34px;height:34px;border-radius:8px;border:0;background:#111926b8;color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
+.video-fs-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2}
+.video-play-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:0;background:#ffffffeb;color:#0b111a;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 26px #0008;transition:transform .2s}
+.video-play-center:hover{transform:translate(-50%,-50%) scale(1.07)}
+.video-play-center svg{width:28px;height:28px;fill:currentColor;margin-left:4px}
+.video-bottom{width:100%;display:flex;flex-direction:column;gap:8px}
+.video-meta-row{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 4px #000c}
+.video-mute-btn{background:none;border:0;color:#fff;display:grid;place-items:center;cursor:pointer;padding:2px}
+.video-mute-btn svg{width:20px;height:20px;fill:currentColor}
+.video-bar{position:relative;width:100%;height:4px;border-radius:4px;background:#ffffff55;cursor:pointer}
+.video-bar-fill{position:relative;height:100%;width:0;background:#fff;border-radius:4px}
+.video-bar-fill:after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0009}
 .galeria-wrap{position:relative;width:100%;max-width:1000px;margin:auto;background:linear-gradient(160deg,#0a1e2d,#061320);border:1px solid #1e5273;border-radius:20px;padding:12px;box-shadow:0 20px 50px #0009}
 .galeria-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#040c18}
 .galeria-slide{position:absolute;inset:0;opacity:0;transition:opacity .55s;pointer-events:none}
@@ -116,54 +133,15 @@ radio-player{display:block;width:100%;height:100%}
 .galeria-dot{width:8px;height:8px;border-radius:50%;background:#1d4d70;border:0;cursor:pointer}
 .galeria-dot.active{background:var(--azul);transform:scale(1.3)}
 .grid-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 20px}
-.card,.dato-card{
-  background:transparent;
-  border:0;
-  border-bottom:1px solid #16436588;
-  border-radius:0;
-  box-shadow:none;
-  padding:18px 6px;
-  transition:.3s;
-  display:flex;
-  align-items:center;
-  gap:18px;
-}
-.card:hover,.dato-card:hover{
-  transform:translateY(-3px);
-  border-color:var(--azul);
-  box-shadow:none;
-}
-.card-icon,.dato-icon{
-  flex:0 0 76px;
-  width:76px;
-  height:76px;
-  border-radius:0;
-  background:transparent;
-  border:0;
-  box-shadow:none;
-  display:grid;
-  place-items:center;
-  overflow:visible;
-}
-.card-icon img,.dato-icon img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:0;
-  display:block;
-  border-radius:0;
-  filter:drop-shadow(0 6px 14px #0007);
-}
-.card-icon img.foto-redonda,.dato-icon img.foto-redonda{
-  object-fit:cover;
-  padding:0;
-  border-radius:16px;
-}
+.card,.dato-card{background:transparent;border:0;border-bottom:1px solid #16436588;border-radius:0;box-shadow:none;padding:18px 6px;transition:.3s;display:flex;align-items:center;gap:18px;}
+.card:hover,.dato-card:hover{transform:translateY(-3px);border-color:var(--azul);box-shadow:none;}
+.card-icon,.dato-icon{flex:0 0 76px;width:76px;height:76px;border-radius:0;background:transparent;border:0;box-shadow:none;display:grid;place-items:center;overflow:visible;}
+.card-icon img,.dato-icon img{width:100%;height:100%;object-fit:contain;padding:0;display:block;border-radius:0;filter:drop-shadow(0 6px 14px #0007);}
+.card-icon img.foto-redonda,.dato-icon img.foto-redonda{object-fit:cover;padding:0;border-radius:16px;}
 .card h3{font-size:15.5px;margin-bottom:6px}
 .card p{font-size:13px;line-height:1.58;color:var(--sub)}
 .dato-card h4{font-size:14.5px;color:var(--azul);margin-bottom:5px}
 .dato-card p{font-size:13px;color:var(--sub);line-height:1.58}
-
 .carousel-wrap{position:relative;width:100%}
 .carousel-track,.aloj-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}
 .carousel-track::-webkit-scrollbar,.aloj-track::-webkit-scrollbar{display:none}
@@ -206,7 +184,7 @@ radio-player{display:block;width:100%;height:100%}
 .leaflet-popup-content-wrapper{background:#0b1b2e;color:#fff;border:1px solid var(--azul);border-radius:12px}
 .leaflet-popup-tip{background:#0b1b2e}
 .leaflet-popup-content a{color:#70efff;font-weight:800;display:inline-block;margin-top:6px}
-.contact-section{background:linear-gradient(180deg,#07182a,#06101e);border-block:1px solid var(--border)}
+.contact-section{background:linear-gradient(180deg,#07182a,#06101e);border-top:1px solid var(--border);border-bottom:none}
 .contact-inner{max-width:1050px;margin:auto;padding:60px 5%}
 .wa-form-box{margin-top:22px;background:#0b1b2ef2;border:1px solid #08bdf566;border-radius:16px;padding:26px;box-shadow:0 10px 30px #0004}
 .wa-form-box h3{font-size:17px;margin-bottom:6px}
@@ -215,8 +193,6 @@ radio-player{display:block;width:100%;height:100%}
 .wa-input,.wa-select,.wa-textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#061323;color:#fff;font-size:13px;outline:none}
 .wa-input:focus,.wa-select:focus,.wa-textarea:focus{border-color:var(--azul)}
 .wa-textarea{resize:vertical;min-height:85px;margin-bottom:14px}
-
-/* Botones de Redes Sociales */
 .social-box{margin-top:24px;padding-top:20px;border-top:1px solid #16436588;text-align:center}
 .social-box-title{font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--azul);margin-bottom:12px}
 .social-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
@@ -230,8 +206,8 @@ radio-player{display:block;width:100%;height:100%}
 .social-btn.facebook{background:#1877f21c;border-color:#1877f288;color:#8cc0ff}
 .social-btn.facebook:hover{background:#1877f2;color:#fff;border-color:#1877f2;box-shadow:0 0 18px #1877f266}
 
-footer{border-top:1px solid var(--border);padding:32px 5% 120px;text-align:center;background:linear-gradient(180deg,#061323,#040d18);color:var(--sub);font-size:12px;line-height:1.8;}
-.footer-lema{margin-top:8px;font-size:clamp(15px,2.2vw,18px);color:var(--verde);text-shadow:0 0 14px #00ff8833;}
+footer{border-top:1px solid var(--border);padding:32px 5% 150px;text-align:center;background:linear-gradient(180deg,#061323,#040d18);color:var(--sub);font-size:12px;line-height:1.8;}
+.footer-lema{display:block;width:100%;margin:14px auto;padding:0;text-align:center;background:transparent !important;border:0;box-shadow:none;font-size:clamp(15px,2.2vw,18px);color:var(--verde);text-shadow:0 0 14px #00ff8833;}
 .footer-social{margin-top:16px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
 .footer-legal{margin-top:16px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:12px;}
 .footer-legal button{background:#0b1b2e;border:1px solid #164365;color:#e3f3ff;font-size:12px;font-weight:800;padding:6px 13px;border-radius:8px;cursor:pointer;transition:.25s;}
@@ -288,68 +264,34 @@ footer{border-top:1px solid var(--border);padding:32px 5% 120px;text-align:cente
 .feature-card .stat{background:#06132399;border:1px solid #00ff8844;border-radius:12px;padding:10px 16px;min-width:110px}
 .feature-card .stat b{display:block;color:var(--verde);font-size:20px;font-weight:900}
 .feature-card .stat span{font-size:10.5px;color:var(--sub);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
-
-/* Eventos sin recuadro */
-.evento-card{
-  background:transparent;
-  border:0;
-  border-bottom:1px solid #1e527399;
-  border-radius:0;
-  padding:16px 6px;
-  transition:.3s;
-}
+.evento-card{background:transparent;border:0;border-bottom:1px solid #1e527399;border-radius:0;padding:16px 6px;transition:.3s;}
 .evento-card:hover{transform:translateX(4px);border-color:var(--azul)}
 .evento-fecha{font-size:11px;font-weight:900;color:var(--verde);letter-spacing:1.2px;margin-bottom:6px;text-transform:uppercase}
 .evento-card h4{font-size:16px;color:#fff;margin-bottom:6px}
 .evento-card p{font-size:13px;color:var(--sub);line-height:1.6}
-
-/* Nota destacada sin recuadro, con imagen más grande */
-.nota-destacada{
-  background:transparent;
-  border:0;
-  border-bottom:1px solid #16436588;
-  border-radius:0;
-  padding:20px 6px;
-  margin-top:16px;
-  display:flex;
-  gap:18px;
-  align-items:center;
-}
-.nota-destacada .nota-icon{
-  width:72px;
-  height:72px;
-  flex-shrink:0;
-  border-radius:0;
-  overflow:visible;
-  background:transparent;
-  border:0;
-  display:grid;
-  place-items:center;
-}
-.nota-destacada .nota-icon img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:0;
-  display:block;
-  border-radius:0;
-  filter:drop-shadow(0 6px 14px #0007);
-}
+.nota-destacada{background:transparent;border:0;border-bottom:1px solid #16436588;border-radius:0;padding:20px 6px;margin-top:16px;display:flex;gap:18px;align-items:center;}
+.nota-destacada .nota-icon{width:72px;height:72px;flex-shrink:0;border-radius:0;overflow:visible;background:transparent;border:0;display:grid;place-items:center;}
+.nota-destacada .nota-icon img{width:100%;height:100%;object-fit:contain;padding:0;display:block;border-radius:0;filter:drop-shadow(0 6px 14px #0007);}
 .nota-destacada p{font-size:13px;color:#cce7f7;line-height:1.65}
 .nota-destacada strong{color:var(--verde)}
 
 @media(max-width:920px){nav{gap:11px}nav a{font-size:10px}}
 @media(max-width:680px){
 :root{--header-h:65px}
-.aviso-superior{font-size:11px;padding:7px 10px}
 .sg-side-promo{left:10px;bottom:14px;width:min(255px,calc(100vw - 145px));padding:10px 28px 10px 11px}
 header{height:var(--header-h);padding:0 4%}
 .logo{font-size:14px}.logo-icon{width:40px;height:40px}
 .menu{display:block}
 nav{display:none;position:absolute;top:var(--header-h);right:0;width:245px;max-height:calc(100vh - var(--header-h));overflow-y:auto;padding:22px;background:#0b1b2efc;border:1px solid var(--border);border-radius:0 0 0 15px;flex-direction:column;align-items:flex-start;gap:19px;box-shadow:0 15px 30px #0008}
 nav.open{display:flex}nav a{font-size:13px}
-.hero{min-height:360px;padding:48px 5%}.hero h1{font-size:38px}
+.hero{min-height:430px;padding:60px 5%}.hero h1{font-size:38px}
 .section{padding:48px 4%}
+#video{padding-inline:3%}
+.video-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.video-card{border-radius:14px}
+.video-play-center{width:62px;height:62px}
+.video-play-center svg{width:24px;height:24px}
+.video-ui{padding:10px}
 .widget-cell{min-height:132px;padding:12px 6px}
 .grid-2col{grid-template-columns:repeat(2,1fr);gap:14px 12px}
 .card,.dato-card{flex-direction:column;align-items:flex-start;padding:14px 4px;gap:10px;border-radius:0}
@@ -392,12 +334,8 @@ nav.open{display:flex}nav a{font-size:13px}
 .timeline-item:before{left:-26px}
 .nota-destacada .nota-icon{width:58px;height:58px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style>
-</head><body>
+</style></head><body>
 <div class="bg-fx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-
-<div class="aviso-superior" id="avisoSuperior" role="status">
-  <span>🚧 <strong><b>WEB EN ACTUALIZACIÓN</b></strong></span></div>
 
 <aside class="sg-side-promo" id="sgSidePromo" role="status">
 <button type="button" class="sg-side-close" id="sgSideClose">X</button>
@@ -422,22 +360,53 @@ nav.open{display:flex}nav a{font-size:13px}
 
 <main>
 <section class="hero" id="inicio">
+  <video class="hero-video" src="https://cdn.mp4tourl.com/video/free/3163e636-ced8-4498-afde-94a8a350eebc.mp4" autoplay loop muted playsinline poster="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg"></video>
+  <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-text">
-    <h1>SAN GREGORIO <span>DE POLANCO</span></h1>
-    <p class="typing-box"><span id="typedParagraph"></span><span class="cursor"></span></p>
-  </div>
-</section>
-
+  <h1>SAN GREGORIO <span>DE POLANCO</span></h1>
+    <p class="typing-box"><span id="typedParagraph"></span><span class="cursor"></span></p> </div></section>
+</main>
 <div class="widgets"><div class="widget-panel">
 <div class="widget-cell" id="reloj-lluvia"><canvas></canvas><div class="contenido"><div id="hora">00:00:00</div><div id="fecha">Cargando fecha...</div></div></div>
 <div class="widget-cell"><div class="clima-container" id="climaWidget"><div class="clima-header"><h3>🌞 Clima</h3><span class="ubicacion">San Gregorio</span></div><div id="climaContenedor"><div class="clima-loading">⏳ Cargando...</div></div></div></div>
 <div class="widget-cell"><radio-player></radio-player></div>
 <div class="widget-cell"><div class="solicita-widget" id="widgetSugerencia"><h3>✉️ SUGERENCIAS</h3><p>Ayudanos a mejorar</p><div class="btn-solicita-mini">ESCRIBIR</div></div></div></div></div>
-
 <section class="section" id="video" style="padding-bottom:12px">
-<div class="heading reveal"><h2>🎬 PRESENTACIÓN</h2><p>Mirá el video destacado de San Gregorio de Polanco.</p></div>
-<div class="video-box reveal"><video src="https://cdn.mp4tourl.com/video/free/8fcdc3f0-b3af-4e20-87f0-0c5730b5dfbc.mp4" controls playsinline preload="metadata" poster="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg"></video></div></section>
-
+<div class="heading reveal"><h2>🎬 PRESENTACIÓN</h2><p>Mirá los videos destacados de San Gregorio de Polanco.</p></div>
+<div class="video-grid reveal">
+  <div class="video-card">
+    <video src="https://cdn.mp4tourl.com/video/free/8fcdc3f0-b3af-4e20-87f0-0c5730b5dfbc.mp4#t=0.001" playsinline preload="metadata"></video>
+    <div class="video-ui">
+      <div class="video-top">
+        <button type="button" class="video-fs-btn" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+      </div>
+      <button type="button" class="video-play-center" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="video-bottom">
+        <div class="video-meta-row">
+          <span class="video-time">0:00</span>
+          <button type="button" class="video-mute-btn" aria-label="Silenciar o activar sonido"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+        </div>
+        <div class="video-bar"><div class="video-bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="video-card">
+    <video src="https://cdn.mp4tourl.com/video/free/3163e636-ced8-4498-afde-94a8a350eebc.mp4#t=0.001" playsinline preload="metadata"></video>
+    <div class="video-ui">
+      <div class="video-top">
+        <button type="button" class="video-fs-btn" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+      </div>
+      <button type="button" class="video-play-center" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="video-bottom">
+        <div class="video-meta-row">
+          <span class="video-time">0:00</span>
+          <button type="button" class="video-mute-btn" aria-label="Silenciar o activar sonido"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+        </div>
+        <div class="video-bar"><div class="video-bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
 <section class="section" id="galeria" style="padding-top:12px">
 <div class="galeria-wrap reveal" id="galeriaCarousel"><div class="galeria-stage">
 <div class="galeria-slide active"><img src="https://i.ibb.co/C3HV8Zrq/Screenshot-20261212-233422-Instagram.jpg" alt="San Gregorio de Polanco" loading="lazy"><div class="galeria-caption"><small>FUTBOLISTA</small>POLANQUEÑO</div></div>
@@ -511,21 +480,13 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
   <div class="big-icon" style="display:flex; justify-content:center; align-items:center; margin-bottom:14px;">
     <img src="https://api.iconify.design/noto/fish.svg" alt="Caviar" style="width:76px; height:76px; display:block;" loading="lazy">
   </div>
-  
   <h3 style="color:#ffd54f; margin-top:0;">CAVIAR SOSTENIBLE</h3>
-  
   <p>San Gregorio de Polanco es un <strong style="color:#ffd54f">hábitat ideal para la cría de esturiones</strong> y la producción de <strong style="color:#ffd54f">caviar 100% sostenible</strong>. La granja local exporta a los mercados y restaurantes más exigentes del mundo —varios con <strong style="color:#ffd54f">estrellas Michelin</strong>— en más de 20 países de Europa, Asia y América. Un atractivo gastronómico y productivo de altísimo nivel.</p>
 <p>Un dato de excelencia que distingue a San Gregorio de Polanco a nivel mundial.</p>
 <div class="feature-stats" style="display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; margin-top:16px;">
-    <div class="stat" style="border-color:#ffd54f44; flex:1; min-width:90px;">
-<b style="color:#ffd54f">+20</b>
-<span>Países de exportación</span></div>
-<div class="stat" style="border-color:#ffd54f44; flex:1; min-width:90px;">
-      <b style="color:#ffd54f">★★★</b>
-  <span>Restaurantes Michelin</span></div>
-    <div class="stat" style="border-color:#ffd54f44; flex:1; min-width:90px;">
-      <b style="color:#ffd54f">100%</b>
-<span>Sostenible</span></div></div></div>
+    <div class="stat" style="border-color:#ffd54f44; flex:1; min-width:90px;"><b style="color:#ffd54f">+20</b><span>Países de exportación</span></div>
+    <div class="stat" style="border-color:#ffd54f44; flex:1; min-width:90px;"><b style="color:#ffd54f">★★★</b><span>Restaurantes Michelin</span></div>
+    <div class="stat" style="border-color:#ffd54f44; flex:1; min-width:90px;"><b style="color:#ffd54f">100%</b><span>Sostenible</span></div></div></div>
 </section>
 
 <section class="section" id="eventos" style="padding-top:10px">
@@ -556,7 +517,6 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <section class="section" id="alojamientos" style="padding-top:10px">
 <div class="heading reveal"><h2>🏨 ALOJAMIENTOS</h2><b>⏪️⏩️</b></div>
 <div class="carousel-wrap reveal" id="alojCarousel"><div class="aloj-track" id="alojTrack"></div></div></section>
-
 <section class="section" id="acampada">
 <div class="camp"><div class="camp-image reveal"></div><div class="camp-copy reveal">
 <h2>UN LUGAR APARTADO Y TRANQUILO PARA ACAMPAR</h2>
@@ -564,7 +524,6 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <ul class="checks"><li><b>✓</b> Naturaleza y tranquilidad.</li><li><b>✓</b> Consultas directas por WhatsApp.</li><li><b>✓</b> Información para organizar tu visita.</li></ul>
 <a class="btn" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20quisiera%20consultar%20por%20el%20lugar%20para%20acampar." target="_blank" rel="noopener">🏕️ CONSULTAR </a>
 </div></div></section>
-
 <section class="section" id="datos" style="padding-top:10px">
 <div class="heading reveal"><h2>📊 Información práctica</h2></div>
 <div class="grid-2col">
@@ -573,20 +532,17 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/ferry.svg" alt="Balsa" loading="lazy"></div><div><h4>Balsa del Río Negro</h4><p>Conecta San Gregorio de Polanco con la zona de <strong>La Paloma y Durazno</strong>, siendo un cruce tradicional y atractivo turístico en sí mismo.</p></div></div>
 <div class="dato-card reveal"><div class="dato-icon"><img src="https://api.iconify.design/noto/ring-buoy.svg" alt="Seguridad" loading="lazy"></div><div><h4>Seguridad en verano</h4><p>Durante la temporada se intensifica el patrullaje en camping y playa, con servicio de <strong>guardavidas</strong> y Prefectura en el agua.</p></div></div>
 </div></section>
-
 <section class="callout reveal" id="nosotros"><div><h2>¡UNITE A NUESTRO GRUPO!</h2><p>Sumate a la comunidad y mantenete informado sobre San Gregorio de Polanco.</p></div><a class="btn" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20me%20interesa%20unirme%20al%20grupo." target="_blank" rel="noopener">💚 QUIERO UNIRME</a></section>
-
 <section class="mapa-turistico reveal" id="mapa"><h2>🗺️ MAPA SAN GREGORIO</h2>
 <div class="mapa-filtros" id="mapaFiltros">
 <button type="button" class="activo" data-cat="todos">Todos</button>
-<button type="button" data-cat="playa">🏖️ Playas</button>
-<button type="button" data-cat="cultura">🎨 Arte y Museos</button>
-<button type="button" data-cat="alojamiento">🏨 Alojamientos</button>
-<button type="button" data-cat="camping">🏕️ Camping y Pesca</button>
-<button type="button" data-cat="transporte">⛴️ Cruces y Rutas</button>
+<button type="button" class="activo" data-cat="playa">🏖️ Playas</button>
+<button type="button" class="activo" data-cat="cultura">🎨 Arte y Museos</button>
+<button type="button" class="activo" data-cat="alojamiento">🏨 Alojamientos</button>
+<button type="button" class="activo" data-cat="camping">🏕️ Camping y Pesca</button>
+<button type="button" class="activo" data-cat="transporte">⛴️ Cruces y Rutas</button>
 </div>
 <div id="mapaTuristico"></div></section>
-
 <section class="contact-section" id="contacto"><div class="contact-inner">
 <div class="heading reveal">
 <div class="wa-form-box reveal">
@@ -597,29 +553,19 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <option value="Grupo de WhatsApp">💬 Unirme al Grupo de WhatsApp</option><option value="Alojamientos">🏨 Alojamientos</option><option value="Servicios y trabajos">🛠️ Servicios y trabajos</option><option value="Deliverys">🛵 Deliverys</option><option value="Acampada">🏕️ Lugar para acampar</option><option value="Turismo">🏖️ Turismo y paseos</option><option value="Sugerencia">✉️ Enviar una sugerencia</option><option value="Consulta general">📢 Otra consulta / Información</option>
 </select></div>
 <textarea class="wa-textarea" id="waMensaje" placeholder="Escribí acá tu consulta..." required></textarea>
-<button type="submit" class="btn wa-btn">📲 ENVIAR CONSULTA POR WHATSAPP</button>
-</form>
-
+<button type="submit" class="btn wa-btn">📲 ENVIAR CONSULTA POR WHATSAPP</button></form>
 <div class="social-box">
   <div class="social-box-title">Seguinos y conectate en redes</div>
   <div class="social-links">
     <a class="social-btn tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-      <span>TikTok</span>
-    </a>
+      <span>TikTok</span></a>
     <a class="social-btn whatsapp" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20vengo%20desde%20la%20web%20de%20San%20Gregorio%20de%20Polanco." target="_blank" rel="noopener" aria-label="WhatsApp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.4-5.21-4.6-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41.01.58.01.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.69-.15.28.1 1.78.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.16 1.41z"/></svg>
-      <span>WhatsApp</span>
-    </a>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.4-5.21-4.6-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41.01.58.01.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.69-.15.28.1 1.78.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.16 1.41z"/></svg> <span>WhatsApp</span> </a>
     <a class="social-btn facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-      <span>Facebook</span>
-    </a>
-  </div>
-</div>
-
-</div></div></div></section>
-</main>
+<span>Facebook</span> </a> </div></div>
+</div></div></div></section></main>
 
 <div class="marquee"><div class="marquee-track">
 <span>🌅 SAN GREGORIO DE POLANCO</span>
@@ -627,29 +573,26 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <span>🌅 SAN GREGORIO DE POLANCO</span>
 <span>🎨 MUSEO ABIERTO DE ARTES VISUALES</span><span>🏖️ PLAYAS DE ARENA BLANCA</span><span>🥂 CAPITAL DEL CAVIAR SOSTENIBLE</span><span>🏨 ALOJAMIENTOS Y POSADAS</span><span>📻 RADIO Y CLIMA EN VIVO</span></div></div>
 
-<footer>
-  <h3 class="footer-lema"><b>Un espacio para estar comunicados</b></h3>
-  <div class="footer-social">
-    <a class="social-btn tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-      <span>TikTok</span>
-    </a>
-    <a class="social-btn whatsapp" href="https://wa.me/59894437594?text=Hola%20Ramiro%2C%20vengo%20desde%20la%20web%20de%20San%20Gregorio%20de%20Polanco." target="_blank" rel="noopener" aria-label="WhatsApp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.4-5.21-4.6-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41.01.58.01.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.69-.15.28.1 1.78.84 2.08.99.3.15.51.23.58.35.08.13.08.73-.16 1.41z"/></svg>
-      <span>WhatsApp</span>
-    </a>
-    <a class="social-btn facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-      <span>Facebook</span>
-    </a>
-  </div>
-  <div class="footer-legal">
-    <button type="button" data-legal="uso"><b>Políticas de uso</b></button>
-    <span>●</span>
-    <button type="button" data-legal="terminos"><b>Términos y condiciones</b></button>
-    <span>●</span>
-    <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button> </div></footer>
 
+
+
+<footer>
+    
+    
+    
+    <p style="width: 100%; padding: 20px 15px; text-align: center;  font-size: 17px; font-weight: 700;">
+ <a href="https://wa.me/59899295848?text=Hola%2C%20quiero%20enviar%20una%20sugerencia." target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">SE RECIBEN SUGERENCIAS </a></p>
+ 
+ 
+    <p style="width: 100%; padding: 20px 15px; text-align: center;  font-size: 17px; font-weight: 700;">
+ <a href="https://wa.me/59899295848?text=Hola%20consultar%20por%20una%20web." target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;"> WEBS A LA MEDIDA DE TU NEGOCIO</a></p>
+ 
+ 
+<h3 class="footer-lema"><b>Un espacio para estar comunicados</b></h3>
+ <div class="footer-legal">
+   <button type="button" data-legal="uso"><b>Políticas de uso</b></button>
+   <button type="button" data-legal="terminos"><b>Términos y condiciones</b></button>
+   <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button> </div></footer>
 <button class="sg-bot-btn" id="sgBotToggle" aria-label="Abrir chat de San Gregorio">💬 Chat</button>
 <div class="sg-chat-win" id="sgChatWin" role="dialog" aria-label="Chat de San Gregorio de Polanco">
 <div class="sg-chat-head"><div><strong>🌊 San Gregorio Chat</strong></div><button type="button" class="sg-chat-close" id="sgBotClose">X</button></div>
@@ -657,33 +600,39 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <div class="sg-chat-chips">
 <button type="button" onclick="sgSendText('Alojamientos')">🏨 Alojamientos</button><button type="button" onclick="sgSendText('Ubicación')">📍 Ubicación</button><button type="button" onclick="sgSendText('Playas y Museo')">🎨 Playas y MAAV</button><button type="button" onclick="sgSendText('Balsa')">⛴️ Balsa</button><button type="button" onclick="sgSendText('Historia')">📜 Historia</button><button type="button" onclick="sgSendText('Caviar')">🥂 Caviar</button><button type="button" onclick="sgSendText('Eventos')">🎉 Eventos</button><button type="button" onclick="sgSendText('Acampada y Grupo')">🏕️ Grupo / Acampar</button></div>
 <form class="sg-chat-input-box" id="sgChatForm"><input type="text" class="sg-chat-input" id="sgChatInput" placeholder="Escribí tu pregunta acá..." autocomplete="off"><button type="submit" class="sg-chat-send">Enviar</button></form></div>
-
 <div class="modal-sug" id="modalSug"><div class="modal-sug-box">
 <button type="button" class="modal-sug-close" id="cerrarModalSug">X</button><h3>✉️ Enviar Sugerencia</h3><p>Contanos qué te gustaría ver o recomendar en San Gregorio de Polanco.</p>
 <form id="formModalSug"><div class="wa-form-row" style="grid-template-columns:1fr;gap:10px;margin-bottom:10px"><input class="wa-input" type="text" id="sugNombre" placeholder="Tu nombre" required></div><textarea class="wa-textarea" id="sugTexto" placeholder="Escribí tu sugerencia..." required></textarea><button type="submit" class="btn wa-btn" style="width:100%">📲 ENVIAR POR WHATSAPP</button></form></div></div>
-
 <div class="modal-sug" id="modalLegal"><div class="modal-sug-box">
 <button type="button" class="modal-sug-close" id="cerrarModalLegal">X</button><h3 id="legalTitulo"></h3><div class="legal-text" id="legalContenido"></div></div></div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-(function(){
-const aviso=document.getElementById('avisoSuperior'),hdr=document.getElementById('siteHeader');
-function syncTopOffsets(){
-  const ah=aviso?aviso.offsetHeight:32;
-  const hh=hdr?hdr.offsetHeight:74;
-  document.documentElement.style.setProperty('--aviso-h',ah+'px');
-  document.documentElement.style.setProperty('--header-h',hh+'px');
-}
-syncTopOffsets();
-window.addEventListener('resize',syncTopOffsets);
-if(window.ResizeObserver&&aviso){new ResizeObserver(syncTopOffsets).observe(aviso)}
-})();
-
 const menu=document.getElementById('menuToggle'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',open?'true':'false')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
-
+(function(){
+document.querySelectorAll('.video-card').forEach(card=>{
+  const v=card.querySelector('video');
+  const playBtn=card.querySelector('.video-play-center');
+  const muteBtn=card.querySelector('.video-mute-btn');
+  const fsBtn=card.querySelector('.video-fs-btn');
+  const bar=card.querySelector('.video-bar');
+  const fill=card.querySelector('.video-bar-fill');
+  const timeEl=card.querySelector('.video-time');
+  const fmt=s=>!isFinite(s)||s<0?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  const iconOn='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+  const iconOff='<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
+  v.addEventListener('loadeddata',()=>{if(v.currentTime===0)v.currentTime=0.01});
+  playBtn.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.video-card video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;v.play()});
+  v.addEventListener('play',()=>card.classList.add('playing'));
+  v.addEventListener('pause',()=>{card.classList.remove('playing');v.controls=false});
+  v.addEventListener('ended',()=>{card.classList.remove('playing');v.controls=false;v.currentTime=0.01});
+  v.addEventListener('timeupdate',()=>{timeEl.textContent=fmt(v.currentTime);if(v.duration)fill.style.width=(v.currentTime/v.duration*100)+'%'});
+  muteBtn.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;muteBtn.innerHTML=v.muted?iconOff:iconOn});
+  bar.addEventListener('click',e=>{e.stopPropagation();if(!v.duration)return;const r=bar.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*v.duration});
+  fsBtn.addEventListener('click',e=>{e.stopPropagation();if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+});
+})();
 (function(){
 const box=document.getElementById('sgSidePromo'),closeBtn=document.getElementById('sgSideClose');
 const tagEl=document.getElementById('sgSideTag'),titleEl=document.getElementById('sgSideTitle'),descEl=document.getElementById('sgSideDesc');
@@ -701,13 +650,9 @@ const promos=[
 ];
 let idx=0,hideTimer,nextTimer;
 function mostrar(){const p=promos[idx];tagEl.textContent=p.tag;titleEl.textContent=p.title;descEl.textContent=p.desc;box.classList.add('show');hideTimer=setTimeout(()=>{box.classList.remove('show');idx=(idx+1)%promos.length;nextTimer=setTimeout(mostrar,900)},4200)}
-closeBtn.addEventListener('click',()=>{clearTimeout(hideTimer);clearTimeout(nextTimer);box.classList.remove('show');idx=(idx+1)%promos.length;nextTimer=setTimeout(mostrar,1400)});
-nextTimer=setTimeout(mostrar,800);
-})();
-
+closeBtn.addEventListener('click',()=>{clearTimeout(hideTimer);clearTimeout(nextTimer);box.classList.remove('show');idx=(idx+1)%promos.length;nextTimer=setTimeout(mostrar,1400)});nextTimer=setTimeout(mostrar,800);})();
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
 (function(){
 const wrap=document.getElementById('galeriaCarousel'),slides=Array.from(document.querySelectorAll('.galeria-slide')),dotsBox=document.getElementById('galeriaDots');
 if(!wrap||!slides.length)return;
@@ -721,7 +666,6 @@ prev.onclick=()=>{show(current-1);reset()};next.onclick=()=>{show(current+1);res
 wrap.addEventListener('mouseenter',()=>clearInterval(timer));wrap.addEventListener('mouseleave',reset);
 let sx=null;wrap.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;clearInterval(timer)},{passive:true});
 wrap.addEventListener('touchend',e=>{if(sx!==null){const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(current+(dx<0?1:-1));sx=null;reset()}},{passive:true});})();
-
 (function(){
 const track=document.getElementById('sugTrack'),wrap=document.getElementById('sugCarousel');
 if(!track)return;
@@ -730,7 +674,6 @@ function move(){const max=track.scrollWidth-track.clientWidth-4;if(max<=0)return
 let timer=setInterval(move,5200);
 function pause(){clearInterval(timer)}function resume(){pause();timer=setInterval(move,5200)}
 wrap.addEventListener('mouseenter',pause);wrap.addEventListener('mouseleave',resume);wrap.addEventListener('touchstart',pause,{passive:true});wrap.addEventListener('touchend',resume,{passive:true});})();
-
 (function(){
 const fotoBase="https://portaldelnorte.com/wp-content/uploads/2024/12/San_Gregorio_de_Polanco-1000x600.jpg";
 const fotoCampo="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80";
@@ -743,15 +686,13 @@ const alojamientos=[
 {nombre:"San Gregorio De Polanco",etiqueta:"Zona y Alojamiento",foto:fotoBase,rating:"4.7 ★",resenas:"(274)"},
 {nombre:"Sansu Camp",etiqueta:"Camp / Aire libre",foto:fotoCampo,rating:"4.6 ★",resenas:""},
 {nombre:"Hotel Los Médanos",etiqueta:"Hotel",foto:fotoBase,rating:"4.3 ★",resenas:"(940)"},
-{nombre:"BALI HOTEL BOUTIQUE",etiqueta:"Hotel Boutique",foto:fotoBase,rating:"4.3 ★",resenas:"(331)",precio:"UYU 4,932"}
-];
+{nombre:"BALI HOTEL BOUTIQUE",etiqueta:"Hotel Boutique",foto:fotoBase,rating:"4.3 ★",resenas:"(331)",precio:"UYU 4,932"}];
 const track=document.getElementById("alojTrack"),wrap=document.getElementById("alojCarousel");
 track.innerHTML=alojamientos.map(item=>`<article class="aloj-card"><div class="aloj-thumb"><img src="${item.foto}" alt="${item.nombre}" loading="lazy"></div><div class="aloj-body"><span class="aloj-tipo">${item.etiqueta}</span><h3>${item.nombre}</h3><div class="aloj-meta"><span class="aloj-rating">${item.rating} ${item.resenas}</span>${item.precio?`<span class="aloj-precio">${item.precio}</span>`:""}</div></div></article>`).join("");
 function slide(){const max=track.scrollWidth-track.clientWidth-4;if(max<=0)return;if(track.scrollLeft>=max)track.scrollTo({left:0,behavior:"smooth"});else track.scrollBy({left:track.clientWidth*.65,behavior:"smooth"})}
 let timer=setInterval(slide,5500);
 function reset(){clearInterval(timer);timer=setInterval(slide,5500)}
-wrap.addEventListener("mouseenter",()=>clearInterval(timer));wrap.addEventListener("mouseleave",reset);wrap.addEventListener("touchstart",()=>clearInterval(timer),{passive:true});wrap.addEventListener("touchend",reset,{passive:true}); })();
-
+wrap.addEventListener("mouseenter",()=>clearInterval(timer));wrap.addEventListener("mouseleave",reset);wrap.addEventListener("touchstart",()=>clearInterval(timer),{passive:true});wrap.addEventListener("touchend",reset,{passive:true});})();
 const textoHeroParte1="Primer Museo Abierto de Artes Visuales de Latinoamérica";
 const textoHeroParte2=", convirtiendo las calles en una galería a cielo abierto.";
 const elTyped=document.getElementById('typedParagraph');
@@ -764,13 +705,9 @@ function escribirHero(){
     const p2=idxHero>textoHeroParte1.length?textoHeroParte2.slice(0,idxHero-textoHeroParte1.length):"";
     elTyped.innerHTML=`<strong class="hero-destacado">${p1}</strong>${p2}`;
     idxHero++;
-    setTimeout(escribirHero,32);
-  }
-}
+    setTimeout(escribirHero,32); } }
 setTimeout(escribirHero,400);
-
-(function(){
-const reloj=document.getElementById("reloj-lluvia");if(!reloj)return;
+(function(){const reloj=document.getElementById("reloj-lluvia");if(!reloj)return;
 const horaEl=reloj.querySelector("#hora"),fechaEl=reloj.querySelector("#fecha"),canvas=reloj.querySelector("canvas"),ctx=canvas.getContext("2d");
 const dias=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 function actualizar(){const a=new Date();horaEl.textContent=[a.getHours(),a.getMinutes(),a.getSeconds()].map(n=>String(n).padStart(2,"0")).join(":");fechaEl.textContent=dias[a.getDay()]+", "+a.getDate()+" de "+meses[a.getMonth()]+" de "+a.getFullYear()}
@@ -779,7 +716,6 @@ let gotas=[];
 function ajustar(){const r=canvas.getBoundingClientRect();canvas.width=r.width;canvas.height=r.height;gotas=[];for(let i=0;i<22;i++)gotas.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,l:6+Math.random()*10,v:2+Math.random()*3})}
 function animar(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle="#7eefff";ctx.lineWidth=1;for(const g of gotas){ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(g.x,g.y+g.l);ctx.stroke();g.y+=g.v;if(g.y>canvas.height){g.y=-10;g.x=Math.random()*canvas.width}}requestAnimationFrame(animar)}
 ajustar();animar();window.addEventListener("resize",ajustar);})();
-
 if(!customElements.get("radio-player")){
 customElements.define("radio-player",class extends HTMLElement{
 constructor(){super();this.attachShadow({mode:"open"})}
@@ -789,7 +725,6 @@ const root=this.shadowRoot,cont=root.querySelector(".radio-container"),btn=root.
 const canciones=["🎶 Sonando: Remix 🔥","🎵 Música 24/7 😎","🔥 Música activa","🎧 Radio en vivo"];let i=0;
 setInterval(()=>{i=(i+1)%canciones.length;song.textContent=canciones[i]},4000);
 btn.addEventListener("click",async()=>{if(audio.paused){try{status.textContent="⏳ CONECTANDO";live.textContent="● CONECTANDO";if(audio.readyState===0)audio.load();await audio.play();cont.classList.add("playing");status.textContent="⚡ EN VIVO";live.textContent="● EN VIVO"}catch(_){cont.classList.remove("playing");status.textContent="⚠️ ERROR";live.textContent="● REINTENTAR"}}else{audio.pause();cont.classList.remove("playing");status.textContent="📻 PAUSADA";live.textContent="● PAUSADO"}});}});}
-
 const CLIMA_CACHE_KEY="sgp_clima_v1";
 function renderClimaDatos(contenedor,d){
 const hora=new Date().toLocaleTimeString("es-UY",{hour:"2-digit",minute:"2-digit",timeZone:"America/Montevideo"});
@@ -816,7 +751,6 @@ try{const datos=await fetchOpenMeteo();datos.hora=new Date().toLocaleTimeString(
 catch(_){try{const cached=JSON.parse(localStorage.getItem(CLIMA_CACHE_KEY)||"null");if(cached&&typeof cached.temp==="number"){renderClimaDatos(contenedor,cached);return}}catch(_){}contenedor.innerHTML='<div class="clima-error">⚠️ Sin señal<br><button type="button" class="clima-retry" onclick="cargarClima()">Reintentar</button></div>'}}
 window.cargarClima=cargarClima;
 cargarClima();setInterval(cargarClima,300000);
-
 (function(){
 const contenedor=document.getElementById("mapaTuristico");
 if(!window.L||!contenedor)return;
@@ -847,12 +781,10 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
 maxZoom:19,
 attribution:"&copy; OpenStreetMap"
 }).addTo(mapa);
-
 const grupo=L.featureGroup().addTo(mapa);
 const marcadores=[];
 let filtro="todos";
 let consulta="";
-
 function urlMaps(l){
 const q=(l.direccion?l.direccion+", ":"")+l.nombre+", San Gregorio de Polanco, Tacuarembó, Uruguay";
 return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
@@ -925,25 +857,19 @@ actualizarMarcadores();
 });}
 setTimeout(()=>mapa.invalidateSize(),400);
 window.addEventListener("resize",()=>mapa.invalidateSize());})();
-
 const modalSug=document.getElementById("modalSug");
 function abrirSug(){modalSug.classList.add("open")}
 document.getElementById("widgetSugerencia").addEventListener("click",abrirSug);
 document.getElementById("btnAbrirSugerenciaCard").addEventListener("click",abrirSug);
 document.getElementById("cerrarModalSug").addEventListener("click",()=>modalSug.classList.remove("open"));
 modalSug.addEventListener("click",e=>{if(e.target===modalSug)modalSug.classList.remove("open")});
-
-// Sugerencias -> WhatsApp 59899295848
 document.getElementById("formModalSug").addEventListener("submit",function(e){
 e.preventDefault();
 const n=document.getElementById("sugNombre").value.trim(),t=document.getElementById("sugTexto").value.trim();
 const msg=`Hola, soy *${n}*.\n*Sugerencia para San Gregorio:* ${t}`;
 window.open(`https://wa.me/59899295848?text=${encodeURIComponent(msg)}`,"_blank","noopener");
 modalSug.classList.remove("open");
-this.reset();
-});
-
-// Formulario de contacto -> Si es "Sugerencia" va al 59899295848, el resto al 59894437594
+this.reset();});
 document.getElementById("miniWaForm").addEventListener("submit",function(e){
 e.preventDefault();
 const nombre=document.getElementById("waNombre").value.trim(),motivo=document.getElementById("waMotivo").value,msg=document.getElementById("waMensaje").value.trim();
@@ -952,10 +878,7 @@ const tel=esSugerencia?"59899295848":"59894437594";
 const texto=esSugerencia
   ? `Hola, soy *${nombre}*.\n*Motivo:* ${motivo}\n*Sugerencia:* ${msg}`
   : `Hola Ramiro, soy *${nombre}*.\n*Motivo:* ${motivo}\n*Consulta:* ${msg}`;
-window.open(`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`,"_blank","noopener");
-});
-
-const modalLegal=document.getElementById("modalLegal"),legalTitulo=document.getElementById("legalTitulo"),legalContenido=document.getElementById("legalContenido");
+window.open(`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`,"_blank","noopener");}); const modalLegal=document.getElementById("modalLegal"),legalTitulo=document.getElementById("legalTitulo"),legalContenido=document.getElementById("legalContenido");
 const textosLegales={
 uso:{titulo:"📘 Políticas de uso",html:`<p>Bienvenido/a al sitio informativo de <strong>San Gregorio de Polanco</strong> (Tacuarembó, Uruguay 🇺🇾), gestionado por Martin Fierro.</p><h4>1. Objeto del sitio</h4><p>Este sitio tiene como finalidad difundir información de interés comunitario sobre San Gregorio de Polanco: historia, cultura, turismo, gastronomía, eventos, alojamientos, servicios, trabajos, deliverys, novedades, clima, radio, sugerencias y datos útiles.</p><h4>2. Uso permitido</h4><p>El contenido puede ser consultado libremente por vecinos, visitantes y amigos del pueblo.</p><h4>3. Exactitud de la información</h4><p>La información publicada es de carácter orientativo y puede cambiar sin previo aviso.</p><p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`},
 terminos:{titulo:"📄 Términos y condiciones",html:`<p>Al acceder y utilizar este sitio informativo de <strong>San Gregorio de Polanco</strong> (Tacuarembó, Uruguay 🇺🇾), aceptás los presentes términos y condiciones.</p><h4>1. Carácter informativo y comunitario</h4><p>La información sobre historia, cultura, turismo, gastronomía, eventos, alojamientos, servicios, trabajos, deliverys, acampada, clima, radio, sugerencias y puntos en el mapa se publica con fines orientativos y comunitarios. La disponibilidad, horarios, tarifas o condiciones de terceros pueden variar sin previo aviso.</p><h4>2. Mapa y enlaces externos</h4><p>Algunos puntos del mapa turístico pueden encontrarse en actualización o aproximación; podés abrirlos en Google Maps para mayor referencia. Los enlaces a WhatsApp y servicios externos operan bajo las condiciones de sus respectivas plataformas.</p><h4>3. Conducta y aportes</h4><p>Las consultas y sugerencias enviadas a través de los formularios o del chat deben ser respetuosas y veraces, evitando contenidos ofensivos, engañosos o ilegales.</p><h4>4. Modificaciones</h4><p>Estos términos y condiciones pueden actualizarse en cualquier momento a medida que evolucione el sitio.</p><p style="margin-top:14px;color:#8fb4cf;font-size:11.5px">Última actualización: 2026.</p>`},
@@ -964,7 +887,6 @@ document.querySelectorAll("[data-legal]").forEach(btn=>btn.addEventListener("cli
 const data=textosLegales[btn.dataset.legal];if(!data)return;legalTitulo.textContent=data.titulo;legalContenido.innerHTML=data.html;modalLegal.classList.add("open");}));
 document.getElementById("cerrarModalLegal").addEventListener("click",()=>modalLegal.classList.remove("open"));
 modalLegal.addEventListener("click",e=>{if(e.target===modalLegal)modalLegal.classList.remove("open")});
-
 const sgWin=document.getElementById("sgChatWin"),sgInput=document.getElementById("sgChatInput");
 document.getElementById("sgBotToggle").addEventListener("click",()=>sgWin.classList.toggle("open"));
 document.getElementById("sgBotClose").addEventListener("click",()=>sgWin.classList.remove("open"));
@@ -985,7 +907,7 @@ if(t.includes("balsa")||t.includes("rio negro")||t.includes("río negro"))return
 if(t.includes("comida")||t.includes("delivery")||t.includes("deliverys"))return"Consultá por deliverys y locales de comida con Ramiro al "+wa+".";
 if(t.includes("acampar")||t.includes("grupo")||t.includes("whatsapp")||t.includes("ramiro"))return"Para el <b>grupo de WhatsApp</b> 💬 o consultar por <b>acampada</b> 🏕️, escribile a <b>Ramiro Furtado</b> al "+wa+".";
 if(t.includes("poblac")||t.includes("habitante")||t.includes("cuantos"))return"San Gregorio de Polanco tiene aproximadamente <b>3.000 a 3.500 habitantes</b>, siendo la tercera localidad más poblada sobre el Río Negro. 👥";
-return"Puedo ayudarte con información sobre <b>historia, cultura, turismo, caviar, eventos, alojamientos, ubicación, playas, MAAV, balsa, comida, acampada o grupo de WhatsApp</b>. Escribí al "+wa+"."; }
+return"Puedo ayudarte con información sobre <b>historia, cultura, turismo, caviar, eventos, alojamientos, ubicación, playas, MAAV, balsa, comida, acampada o grupo de WhatsApp</b>. Escribí al "+wa+".";}
 function sgSendText(texto){
 const limpio=texto.trim();if(!limpio)return;
 const box=document.getElementById("sgBotMsgs"),u=document.createElement("div");u.className="user-b";u.textContent=limpio;box.appendChild(u);box.scrollTop=box.scrollHeight;
