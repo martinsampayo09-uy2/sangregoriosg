@@ -185,6 +185,63 @@ nav a:hover:after{width:100%}
 .hub-sug-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(8,189,245,.55)}
 .hub-sug-btn:active{transform:scale(.97)}
 
+/* BANNER PROMO: WEBS A LA MEDIDA CON ESCRITURA AUTOMÁTICA */
+.mw-footer-promo{
+  max-width:1050px;
+  margin:18px auto 14px;
+  padding:18px 20px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#0b233d,#061323);
+  border:1px solid #08bdf566;
+  text-align:left;
+}
+.mw-footer-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:10px;
+}
+.mw-wa-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12.5px;
+  font-weight:900;
+  color:#001f0d;
+  background:#25d366;
+  padding:8px 14px;
+  border-radius:10px;
+}
+.mw-demo-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12.5px;
+  font-weight:900;
+  color:#001321;
+  background:var(--azul);
+  padding:8px 14px;
+  border-radius:10px;
+}
+.mw-typewriter{
+  font-size:clamp(15px,2.2vw,20px);
+  font-weight:800;
+  color:#08bdf5;
+  min-height:1.8em;
+  display:flex;
+  align-items:center;
+}
+.mw-cursor{
+  display:inline-block;
+  width:2px;
+  height:1.1em;
+  margin-left:4px;
+  background:#00ff88;
+  animation:blink .8s infinite;
+}
+
 .section{max-width:1120px;margin:auto;padding:56px 5%}
 .heading{text-align:center;margin:0 auto 28px;max-width:720px}
 .kicker{font-size:11px;color:var(--azul);font-weight:900;letter-spacing:2px;text-transform:uppercase}
@@ -581,7 +638,7 @@ nav.open{display:flex}nav a{font-size:13px}
 <button type="button" class="galeria-arrow prev" aria-label="Imagen anterior">‹</button><button type="button" class="galeria-arrow next" aria-label="Imagen siguiente">›</button>
 </div><div class="galeria-dots" id="galeriaDots"></div></div></section>
 <section class="section" id="historia" style="padding-top:10px">
-<div class="heading reveal"><h2>📜 NUESTRA HISTORIA</h2><p>Un corto recorrido por los historias </p></div>
+<div class="heading reveal"><h2>📜 NUESTRA HISTORIA</h2><p>Un corto recorrido por las historias</p></div>
 <div class="grid-2col">
 <div class="reveal">
 <div class="timeline">
@@ -628,11 +685,7 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/megaphone.svg" alt="Información y novedades" loading="lazy"></div><div><h3>Información y novedades</h3><p>Avisos importantes, novedades del pueblo e información útil de San Gregorio.</p></div></article>
 <article class="card reveal"><div class="card-icon"><img src="https://api.iconify.design/noto/motor-scooter.svg" alt="Deliverys" loading="lazy"></div><div><h3>Deliverys a su servicio</h3><p>Consultá por deliverys, mandados y servicios disponibles en toda la zona.</p></div></article></div></section>
 
-  
-  
-  
-  
-  <section class="section" id="gastronomia" style="padding-top:10px">
+<section class="section" id="gastronomia" style="padding-top:10px">
 <div class="feature-card reveal visible" style="border-color:#ffd54f; box-shadow:0 14px 40px #ffd54f22; opacity: 1; visibility: visible; transform: none;">
   <div class="big-icon" style="display:flex; justify-content:center; align-items:center; margin-bottom:14px; border-color:#ffd54f88;">
     <a href="https://polancocaviar.com" target="_blank" rel="noopener noreferrer" aria-label="Visitar Polanco Caviar" style="display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;">
@@ -657,14 +710,6 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 </div>
 </section>
 
-
-  
-  
-  
-  
-  
-  
-  
 <section class="section" id="eventos" style="padding-top:10px">
 <div class="heading reveal"><h2>🎉 AGENDA Y EVENTOS</h2></div>
 <div class="grid-2col">
@@ -745,15 +790,28 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <span>🎨 MUSEO ABIERTO DE ARTES VISUALES</span><span>🏖️ PLAYAS DE ARENA BLANCA</span><span>🥂 CAPITAL DEL CAVIAR SOSTENIBLE</span><span>🏨 ALOJAMIENTOS Y POSADAS</span><span>📻 RADIO Y CLIMA EN VIVO</span>
 <span>🌅 SAN GREGORIO DE POLANCO</span>
 <span>🎨 MUSEO ABIERTO DE ARTES VISUALES</span><span>🏖️ PLAYAS DE ARENA BLANCA</span><span>🥂 CAPITAL DEL CAVIAR SOSTENIBLE</span><span>🏨 ALOJAMIENTOS Y POSADAS</span><span>📻 RADIO Y CLIMA EN VIVO</span></div></div><footer>
-    <p style="width: 100%; padding: 20px 15px; text-align: center;  font-size: 17px; font-weight: 700;">
- <a href="https://wa.me/59899295848?text=Hola%2C%20quiero%20enviar%20una%20sugerencia." target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">SE RECIBEN SUGERENCIAS </a></p>
   <p style="width: 100%; padding: 20px 15px; text-align: center;  font-size: 17px; font-weight: 700;">
- <a href="https://wa.me/59899295848?text=Hola%20consultar%20por%20una%20web." target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;"> WEBS A LA MEDIDA DE TU NEGOCIO</a></p>
- <h3 class="footer-lema"><b>Un espacio para estar comunicados</b></h3>
- <div class="footer-legal">
-   <button type="button" data-legal="uso"><b>Políticas de uso</b></button>
-   <button type="button" data-legal="terminos"><b>Términos y condiciones</b></button>
-   <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button> </div></footer>
+    <a href="https://wa.me/59899295848?text=Hola%2C%20quiero%20enviar%20una%20sugerencia." target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">SE RECIBEN SUGERENCIAS </a></p>
+  <section class="mw-footer-promo" aria-label="Presentación web a medida">
+    <div class="mw-footer-top">
+      <a class="mw-wa-link" href="https://wa.me/59899295848?text=Hola%2C%20quiero%20consultar%20por%20una%20web%20.COM%20a%20medida." target="_blank" rel="noopener">
+        📲 WEBS A LA MEDIDA DE TU NEGOCIO
+      </a>
+      <a class="mw-demo-link" href="https://webclasificados.vercel.app/" target="_blank" rel="noopener noreferrer">
+        🌐 VER EJEMPLO WEB CLASIFICADOS ↗
+      </a>
+    </div>
+    <div class="mw-typewriter">
+      <span id="texto-escribiendo"></span><span class="mw-cursor" aria-hidden="true"></span>
+    </div>
+  </section>
+  <h3 class="footer-lema"><b>Un espacio para estar comunicados</b></h3>
+  <div class="footer-legal">
+    <button type="button" data-legal="uso"><b>Políticas de uso</b></button>
+    <button type="button" data-legal="terminos"><b>Términos y condiciones</b></button>
+    <button type="button" data-legal="privacidad"><b>Privacidad legal</b></button>
+  </div>
+</footer>
 <button class="sg-bot-btn" id="sgBotToggle" aria-label="Abrir chat de San Gregorio">💬 Chat</button>
 <div class="sg-chat-win" id="sgChatWin" role="dialog" aria-label="Chat de San Gregorio de Polanco">
 <div class="sg-chat-head"><div><strong>🌊 San Gregorio Chat</strong></div><button type="button" class="sg-chat-close" id="sgBotClose">X</button></div>
@@ -768,7 +826,7 @@ Inaugurado el <strong style="color:#00ff88">10 de abril de 1993</strong>, el Mus
 <button type="button" class="modal-sug-close" id="cerrarModalLegal">X</button><h3 id="legalTitulo"></h3><div class="legal-text" id="legalContenido"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const RADIO_STREAM_URL = "https://ice1.somafm.com/groovesalad-128-mp3"; // Cambiá por tu stream de Zeno.FM o Icecast
+const RADIO_STREAM_URL = "https://ice1.somafm.com/groovesalad-128-mp3";
 
 const menu=document.getElementById('menuToggle'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',open?'true':'false')});
@@ -896,6 +954,28 @@ function escribirHero(){
     idxHero++;
     setTimeout(escribirHero,32); } }
 setTimeout(escribirHero,400);
+
+/* ESCRITURA AUTOMÁTICA: WEBS A LA MEDIDA */
+(function(){
+  const frases=[
+    "Webs a la medida de tu negocio en Uruguay.",
+    "Botón directo a tu WhatsApp y Google Maps.",
+    "Diseño rápido para celulares y dominio .COM.",
+    "Consultá por tu sitio y destacate online."
+  ];
+  const el=document.getElementById("texto-escribiendo");
+  if(!el)return;
+  let f=0,c=0,borrando=false;
+  function tick(){
+    const actual=frases[f];
+    el.textContent=borrando?actual.slice(0,c--):actual.slice(0,c++);
+    let pausa=borrando?35:65;
+    if(!borrando&&c>actual.length){borrando=true;pausa=1800;}
+    else if(borrando&&c<0){borrando=false;f=(f+1)%frases.length;c=0;pausa=350;}
+    setTimeout(tick,pausa);
+  }
+  tick();
+})();
 
 /* RELOJ URUGUAY */
 (function(){
